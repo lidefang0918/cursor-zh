@@ -6,6 +6,7 @@
 - 完整锚点文件新增 **Cursor 3.31.11**（commit `52fdf018932f1335bc6dd36acc5e33d307591920`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3600 处 + 片段 353 处 + NLS 1709 条，未命中 0；三平台 workbench 与 NLS 文件 sha256 一致。补了私有推理、远程控制配对与设备审批等 58 条词典和 4 条模板。设置页静态扫描 908/913（99.5%）；Low / Medium / High、「This computer」以及一条复杂模板未做静态替换，由 DOM 补漏。尚未全量真机 UI 验证。
 - 完整锚点文件新增 **Cursor 3.31.15**（commit `3eb8c13390837371c7c2f2013dc57fdbc802c750`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3617 处 + 片段 353 处 + NLS 1709 条，未命中 0；三平台 workbench 与 NLS 文件 sha256 一致。本版无需再补词典；设置页覆盖与 3.31.11 相同（908/913，未静态替换 Low / Medium / High、「This computer」及一条复杂模板）。尚未全量真机 UI 验证。
 - 完整锚点文件新增 **Cursor 3.32.4**（commit `0925c4b8226c56947c43f0b555fb98e187a7e020`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3338 处 + 片段 392 处 + NLS 1663 条，未命中 0；三平台 workbench 与 NLS 文件 sha256 一致。补了 13 条词典和 30 条模板。设置页静态扫描 597/617（96.8%）；JSX 拆句、Low / Medium / High、「This computer」未做静态替换，由 DOM 补漏。尚未全量真机 UI 验证。
+- 完整锚点文件新增 **Cursor 3.32.10**（commit `0d3b96e46ce65af82ed74bc6f14883b33e1a0590`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3342 处 + 片段 394 处 + NLS 1664 条，未命中 0；三平台 workbench 与 NLS 文件 sha256 一致。本版无需再补词典。设置页静态扫描 599/619（96.8%）。尚未全量真机 UI 验证。
 
 ## v0.2.6 (2026-11-16)
 
