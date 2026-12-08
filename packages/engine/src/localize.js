@@ -15,7 +15,7 @@ import crypto from 'node:crypto';
 import { applyNls, clearNlsCache } from './nls.js';
 import { syncData } from './online.js';
 import {
-  ensureLanguagePack, uninstallLanguagePack, registerLanguagePack, unregisterLanguagePack, setLocale, findConflicts, downloadLangpack, langpackVersionFor,
+  ensureLanguagePack, uninstallLanguagePack, registerLanguagePack, unregisterLanguagePack, setLocale, findConflicts, downloadLangpack, langpackVersionFor, findInstalledLangpack,
 } from './langpack.js';
 import { readState, writeState } from './state.js';
 import * as win from './platform/win.js';
@@ -311,8 +311,9 @@ export async function localize(opts = {}) {
     const dict = await loadDict(o.dictPath);
     const nlsDict = await loadNlsDict(o.nlsDictPath);
     const patterns = await loadPatterns(o.patternsPath);
-    // 先把需要联网的语言包下好：失败的话什么都还没改
-    o.vsixPath ??= await downloadLangpack({ version: langpackVersionFor(info.vscodeVersion), cacheDir: path.join(o.dataDir, 'cache'), vendorDir: path.join(REPO, 'vendor') });
+    // 先把需要联网的语言包下好：网络/校验失败且没有安全回退时什么都还没改。
+    // 精确版本 404 且没有兼容回退时返回 null，后面继续汉化但不装语言包。
+    await prepareLangpack(o, info);
 
     const backupDir = path.join(o.dataDir, 'backups', info.version);
     if (pending && (await exists(path.join(backupDir, 'manifest.json'))) && (await filesMatch(o.installRoot, shaMap(await backupItems(backupDir))))) {
@@ -516,21 +517,47 @@ export async function patchTree({ root, anchors, dict, nlsDict = {}, patterns = 
   return { matched, unmatched, replaced: p.replaced, perFile: p.perFile, fragmentsReplaced: p.fragmentsReplaced, perFileFragments: p.perFileFragments, missing: p.missing, nlsReplaced: n.replaced, nlsMissing: n.missing, checksumsUpdated };
 }
 
+// 解析语言包一次。null 表示没有可安装的包（精确版本缺失且无兼容回退），不要再下载。
+async function prepareLangpack(o, info) {
+  if (o.langpackPrepared || o.vsixPath) {
+    o.langpackPrepared = true;
+    return;
+  }
+  o.vsixPath = await downloadLangpack({
+    version: langpackVersionFor(info.vscodeVersion),
+    vscodeVersion: info.vscodeVersion,
+    cacheDir: path.join(o.dataDir, 'cache'),
+    vendorDir: path.join(REPO, 'vendor'),
+    onLog: o.onLog,
+  });
+  o.langpackPrepared = true;
+}
+
 // 安装文件已就位：装语言包、设 locale、清译文缓存、写记录；失败则把安装文件也换回原版
 async function finishLocalize(o, info, state, backupDir, result, carry, method) {
   const log = o.onLog;
   const undo = { langpack: false, prevLocale: undefined };
   try {
     if (o.platform === 'darwin') await macAfterWrite(o, method);
-    if (!o.vsixPath) o.vsixPath = await downloadLangpack({ version: langpackVersionFor(info.vscodeVersion), cacheDir: path.join(o.dataDir, 'cache'), vendorDir: path.join(REPO, 'vendor') });
-    const lp = await ensureLanguagePack({ cliPath: o.cliPath, extensionsDir: o.extensionsDir, userDataDir: o.userDataDir, vsixPath: o.vsixPath });
-    undo.langpack = lp.installed;
-    log(lp.installed ? `已安装语言包：${lp.extensionPath}` : `语言包已存在：${lp.extensionPath}`);
-    // 登记失败不致命：Cursor 启动后会自己重建清单，只是要多重启一次
-    try {
-      const reg = await registerLanguagePack({ userDataDir: o.userDataDir, extensionPath: lp.extensionPath });
-      log(`已登记语言包（首次重启即生效）：${reg.file}`);
-    } catch (e) { log(`⚠ 登记语言包失败（需多重启一次 Cursor 才生效）：${e.message}`); }
+    await prepareLangpack(o, info);
+    let lp = null;
+    if (o.vsixPath) {
+      lp = await ensureLanguagePack({ cliPath: o.cliPath, extensionsDir: o.extensionsDir, userDataDir: o.userDataDir, vsixPath: o.vsixPath });
+    } else {
+      const existing = await findInstalledLangpack(o.extensionsDir);
+      if (existing) lp = { installed: false, extensionPath: existing };
+    }
+    if (lp) {
+      undo.langpack = lp.installed;
+      log(lp.installed ? `已安装语言包：${lp.extensionPath}` : `语言包已存在：${lp.extensionPath}`);
+      // 登记失败不致命：Cursor 启动后会自己重建清单，只是要多重启一次
+      try {
+        const reg = await registerLanguagePack({ userDataDir: o.userDataDir, extensionPath: lp.extensionPath });
+        log(`已登记语言包（首次重启即生效）：${reg.file}`);
+      } catch (e) { log(`⚠ 登记语言包失败（需多重启一次 Cursor 才生效）：${e.message}`); }
+    } else {
+      log('⚠ 未安装官方语言包：没有精确版本，也没有 engines 兼容的回退；Cursor 自身文案仍会汉化，VS Code 内置界面可能仍是英文');
+    }
     undo.prevLocale = await setLocale({ argvPath: o.argvPath, locale: 'zh-cn' });
     log(`已设置 locale=zh-cn：${o.argvPath}`);
     if (info.commit) {

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 
 const run = promisify(execFile);
 export const LANGPACK_ID = 'ms-ceintl.vscode-language-pack-zh-hans';
@@ -18,8 +19,52 @@ export function langpackUrl(version) {
   return `https://open-vsx.org/api/MS-CEINTL/vscode-language-pack-zh-hans/${version}/file/MS-CEINTL.vscode-language-pack-zh-hans-${version}.vsix`;
 }
 
+const OPEN_VSX_EXT = 'https://open-vsx.org/api/MS-CEINTL/vscode-language-pack-zh-hans';
+
 // vendorDir：离线分发包里随附的 vsix（<vendorDir>/<id>-<version>.vsix），有就直接用，不联网
-export async function downloadLangpack({ version, cacheDir, vendorDir }) {
+// 精确版本在 Open VSX 上 404 时，回退到 engines.vscode 允许当前内核的最近较低语言包（缓存 / 随附 / 远端列表）。
+// 返回路径；精确版本缺失且没有安全回退时返回 null（调用方继续汉化，不装语言包）。
+// 网络错误、非 404 的 HTTP 错误：若本地也没有兼容回退，仍抛错，避免在不知道精确包是否存在时改安装。
+export async function downloadLangpack({ version, cacheDir, vendorDir, vscodeVersion, onLog }) {
+  const log = onLog ?? (() => {});
+  const target = vscodeVersion || version;
+  const exact = await readLocalPack(version, cacheDir, vendorDir);
+  if (exact) return exact;
+
+  let exactStatus = null;
+  let networkError = null;
+  try {
+    const res = await fetch(langpackUrl(version));
+    if (res.ok) {
+      const buf = Buffer.from(await res.arrayBuffer());
+      return await writeCache(cacheDir, version, buf);
+    }
+    exactStatus = res.status;
+  } catch (e) {
+    networkError = e;
+  }
+
+  const missing = exactStatus === 404;
+  const fallback = await findCompatibleFallback({ version, target, cacheDir, vendorDir, allowRemote: missing });
+  if (fallback) {
+    const why = missing
+      ? `Open VSX 没有精确版本的语言包 ${version}（HTTP 404）`
+      : networkError
+        ? `下载精确版本语言包 ${version} 失败（${networkError.message}）`
+        : `下载精确版本语言包 ${version} 失败（HTTP ${exactStatus}）`;
+    log(`⚠ ${why}，改用 engines 兼容的 ${fallback.version}（不是精确版本 ${version}）`);
+    return fallback.path;
+  }
+
+  if (missing) {
+    log(`⚠ Open VSX 没有语言包 ${version}（HTTP 404），也没有 engines 兼容的回退语言包；继续汉化，VS Code 内置界面可能仍是英文`);
+    return null;
+  }
+  if (networkError) throw networkError;
+  throw new Error(`下载语言包失败 ${version}: HTTP ${exactStatus}`);
+}
+
+async function readLocalPack(version, cacheDir, vendorDir) {
   const name = `${LANGPACK_ID}-${version}.vsix`;
   const dest = path.join(cacheDir, name);
   try { await fs.access(dest); return dest; } catch {}
@@ -27,13 +72,171 @@ export async function downloadLangpack({ version, cacheDir, vendorDir }) {
   if (vendorDir) {
     let buf = null;
     try { buf = await fs.readFile(path.join(vendorDir, name)); } catch {}
-    if (buf) { await fs.mkdir(cacheDir, { recursive: true }); await fs.writeFile(dest, buf); return dest; }
+    if (buf) return writeCache(cacheDir, version, buf);
   }
-  const res = await fetch(langpackUrl(version));
-  if (!res.ok) throw new Error(`下载语言包失败 ${version}: HTTP ${res.status}`);
+  return null;
+}
+
+async function writeCache(cacheDir, version, buf) {
+  const dest = path.join(cacheDir, `${LANGPACK_ID}-${version}.vsix`);
   await fs.mkdir(cacheDir, { recursive: true });
-  await fs.writeFile(dest, Buffer.from(await res.arrayBuffer()));
+  await fs.writeFile(dest, buf);
   return dest;
+}
+
+function parseVersion(v) {
+  const m = String(v).trim().match(/^(\d+)\.(\d+)\.(\d+)/);
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+}
+
+function cmpVersion(a, b) {
+  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] - b[i];
+  return 0;
+}
+
+// 与 npm semver 对 ^1.x / ~1.x / >= 的常用子集一致。语言包 engines 形如 ^1.131.0：最低版本，主版本相同即可。
+export function engineAllows(engine, vscodeVersion) {
+  const target = parseVersion(vscodeVersion);
+  if (!target) return false;
+  const raw = String(engine ?? '').trim();
+  if (!raw || raw === '*') return raw === '*';
+  const m = raw.match(/^(\^|~|>=|=)?\s*v?(\d+\.\d+\.\d+)/);
+  if (!m) return false;
+  const base = parseVersion(m[2]);
+  if (!base) return false;
+  const op = m[1] || '=';
+  const c = cmpVersion(target, base);
+  if (op === '^') {
+    if (base[0] === 0) return c >= 0 && target[0] === 0 && target[1] === base[1];
+    return c >= 0 && target[0] === base[0];
+  }
+  if (op === '~') return c >= 0 && target[0] === base[0] && target[1] === base[1];
+  if (op === '>=') return c >= 0;
+  return c === 0;
+}
+
+async function readVsixEngines(file) {
+  try {
+    const buf = await readZipEntry(file, 'extension/package.json');
+    if (!buf) return null;
+    const pkg = JSON.parse(buf.toString('utf8'));
+    return pkg?.engines?.vscode ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function listLocalCandidates(cacheDir, vendorDir) {
+  const out = [];
+  for (const dir of [cacheDir, vendorDir]) {
+    if (!dir) continue;
+    let names = [];
+    try { names = await fs.readdir(dir); } catch { continue; }
+    for (const n of names) {
+      const m = n.toLowerCase().match(new RegExp(`^${LANGPACK_ID.replace(/\./g, '\\.')}-(.+)\.vsix$`));
+      if (!m) continue;
+      out.push({ version: m[1], file: path.join(dir, n), local: true });
+    }
+  }
+  return out;
+}
+
+async function listRemoteVersions() {
+  const res = await fetch(OPEN_VSX_EXT);
+  if (!res.ok) return [];
+  const data = await res.json();
+  const all = data?.allVersions;
+  if (!all || typeof all !== 'object') return [];
+  return Object.keys(all).filter((v) => parseVersion(v));
+}
+
+async function remoteEngines(version) {
+  const res = await fetch(`${OPEN_VSX_EXT}/${version}`);
+  if (!res.ok) return null;
+  const data = await res.json();
+  return data?.engines?.vscode ?? null;
+}
+
+// 选 engines 兼容、且版本号不高于请求的精确版本的最近一个。更高版本即使 engines 碰巧允许也不用来冒充。
+async function findCompatibleFallback({ version, target, cacheDir, vendorDir, allowRemote }) {
+  const requested = parseVersion(version);
+  const locals = await listLocalCandidates(cacheDir, vendorDir);
+  const scored = [];
+  for (const c of locals) {
+    const pv = parseVersion(c.version);
+    if (!pv || !requested) continue;
+    if (cmpVersion(pv, requested) > 0) continue;
+    if (c.version === version) continue; // 精确版本已在前面查过
+    const engines = await readVsixEngines(c.file);
+    if (!engineAllows(engines, target)) continue;
+    scored.push({ version: c.version, pv, path: c.file, local: true });
+  }
+  scored.sort((a, b) => cmpVersion(b.pv, a.pv));
+  const bestLocal = scored[0] ?? null;
+
+  if (allowRemote) {
+    let remote = [];
+    try { remote = await listRemoteVersions(); } catch { remote = []; }
+    remote = remote
+      .map((v) => ({ v, pv: parseVersion(v) }))
+      .filter((x) => x.pv && requested && cmpVersion(x.pv, requested) < 0)
+      .sort((a, b) => cmpVersion(b.pv, a.pv));
+    for (const { v, pv } of remote) {
+      if (bestLocal && cmpVersion(pv, bestLocal.pv) <= 0) break;
+      let engines = null;
+      try { engines = await remoteEngines(v); } catch { engines = null; }
+      if (!engineAllows(engines, target)) continue;
+      try {
+        const res = await fetch(langpackUrl(v));
+        if (!res.ok) continue;
+        const buf = Buffer.from(await res.arrayBuffer());
+        const dest = await writeCache(cacheDir, v, buf);
+        return { version: v, path: dest };
+      } catch {
+        continue;
+      }
+    }
+  }
+
+  if (!bestLocal) return null;
+  // 拷到缓存，外部 CLI 才能读（vendor 可能在 asar 里）
+  const buf = await fs.readFile(bestLocal.path);
+  const dest = await writeCache(cacheDir, bestLocal.version, buf);
+  return { version: bestLocal.version, path: dest };
+}
+
+async function readZipEntry(file, entryName) {
+  const buf = await fs.readFile(file);
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 22 - 65535); i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('not a zip');
+  const count = buf.readUInt16LE(eocd + 10);
+  let off = buf.readUInt32LE(eocd + 16);
+  for (let n = 0; n < count; n++) {
+    if (buf.readUInt32LE(off) !== 0x02014b50) throw new Error('bad central directory');
+    const method = buf.readUInt16LE(off + 10);
+    const compSize = buf.readUInt32LE(off + 20);
+    const nameLen = buf.readUInt16LE(off + 28);
+    const extraLen = buf.readUInt16LE(off + 30);
+    const commentLen = buf.readUInt16LE(off + 32);
+    const localOff = buf.readUInt32LE(off + 42);
+    const name = buf.subarray(off + 46, off + 46 + nameLen).toString('utf8');
+    if (name === entryName) {
+      const lNameLen = buf.readUInt16LE(localOff + 26);
+      const lExtraLen = buf.readUInt16LE(localOff + 28);
+      const dataStart = localOff + 30 + lNameLen + lExtraLen;
+      const data = buf.subarray(dataStart, dataStart + compSize);
+      if (method === 0) return Buffer.from(data);
+      if (method === 8) {
+        return zlib.inflateRawSync(data);
+      }
+      throw new Error(`unsupported zip method ${method}`);
+    }
+    off += 46 + nameLen + extraLen + commentLen;
+  }
+  return null;
 }
 
 async function listDirs(dir) {
