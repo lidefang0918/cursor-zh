@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "minTool": "0.1.1",
-  "updated": "2026-12-08T02:48:40.935Z",
+  "updated": "2026-12-08T02:53:09.391Z",
   "files": {
     "dicts/zh-cn.json": "02d647248dcf5edbfbefbc68bd097f46f111a83a582893a02a17cef5fe6620bb",
     "dicts/zh-cn.nls.json": "0e78e324c9b0a1326e51748ae57a5f1998c3cfb49a7a0ffdf20062e241088960",
@@ -17,6 +17,7 @@
     "anchors/3.31.15.json": "afdd5f2fe418ef69d54d0ad85e5911a1610c51be6a01d0c8369390ef82d76a16",
     "anchors/3.32.10.json": "e41f0d279d0f2472b10163eeb81a69683d01df1c274bcb33fdf2b1640f47c804",
     "anchors/3.32.24.json": "81a3247099987ed8eedcca9cad37d93dbb9c16d2b554f114fc783c18aab26d90",
+    "anchors/3.32.25.json": "1171635f1781031088762d09474e8696f39ec1fb4baf90380f7f7e480527301d",
     "anchors/3.32.4.json": "73fde2dfbbcf815382da256e61407ac481bd2b87771207fcb79052d54a93dd47"
   }
 }

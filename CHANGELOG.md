@@ -8,6 +8,7 @@
 - 完整锚点文件新增 **Cursor 3.32.4**（commit `0925c4b8226c56947c43f0b555fb98e187a7e020`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3338 处 + 片段 392 处 + NLS 1663 条，未命中 0；三平台 workbench 与 NLS 文件 sha256 一致。补了 13 条词典和 30 条模板。设置页静态扫描 597/617（96.8%）；JSX 拆句、Low / Medium / High、「This computer」未做静态替换，由 DOM 补漏。尚未全量真机 UI 验证。
 - 完整锚点文件新增 **Cursor 3.32.10**（commit `0d3b96e46ce65af82ed74bc6f14883b33e1a0590`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3342 处 + 片段 394 处 + NLS 1664 条，未命中 0；三平台 workbench 与 NLS 文件 sha256 一致。本版无需再补词典。设置页静态扫描 599/619（96.8%）。尚未全量真机 UI 验证。
 - 完整锚点文件新增 **Cursor 3.32.24**（commit `35373c21b6adbc9abeeaff77fdc78e2c008ba8a0`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3342 处 + 片段 394 处 + NLS 1676 条，未命中 0；三平台一致。macOS 官方包内应用目录名为 `Grok Build.app`，product.json 仍为 Cursor 3.32.24。本版无需再补词典。尚未全量真机 UI 验证。
+- 完整锚点文件新增 **Cursor 3.32.25**（commit `d3b7354f6e7809088c6623719f50cfbdf33a0480`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3342 处 + 片段 394 处 + NLS 1676 条，未命中 0；三平台一致。macOS 官方包内应用目录名为 `Grok Build.app`。本版无需再补词典。尚未全量真机 UI 验证。
 
 ## v0.2.6 (2026-11-16)
 
