@@ -10,7 +10,7 @@
 [![下载量](https://img.shields.io/github/downloads/lidefang0918/cursor-zh/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2ea44f)](https://github.com/lidefang0918/cursor-zh/releases)
 [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-yellow)](LICENSE)
 [![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#-下载安装)
-[![Cursor](https://img.shields.io/badge/Cursor-3.27.14%20%2F%203.27.22%20%2F%203.28.7%20%2F%203.29.9%20%2F%203.29.15%20%2F%203.30.8%20%2F%203.30.14%20%2F%203.31.11%20%2F%203.31.15-000000)](#支持哪些-cursor-版本)
+[![Cursor](https://img.shields.io/badge/Cursor-3.27.14%20%2F%203.27.22%20%2F%203.28.7%20%2F%203.29.9%20%2F%203.29.15%20%2F%203.30.8%20%2F%203.30.14%20%2F%203.31.11%20%2F%203.31.15%20%2F%203.32.4%20%2F%203.32.10%20%2F%203.32.24%20%2F%203.32.25%20%2F%203.33.23-000000)](#支持哪些-cursor-版本)
 
 [下载](#-下载安装) · [使用步骤](#-使用步骤) · [常见问题](#-常见问题) · [反馈](https://github.com/lidefang0918/cursor-zh/issues)
 
@@ -172,11 +172,11 @@ macOS 上仍有已知限制：**CS_KILLED / Code Signature Invalid 尚未完全�
 
 ### 支持哪些 Cursor 版本？
 
-目前有完整锚点文件的版本：**3.27.14、3.27.22、3.28.7、3.29.9、3.29.15、3.30.8、3.30.14、3.31.11、3.31.15**。
+目前有完整锚点文件的版本：**3.27.14、3.27.22、3.28.7、3.29.9、3.29.15、3.30.8、3.30.14、3.31.11、3.31.15、3.32.4、3.32.10、3.32.24、3.32.25、3.33.23**。
 
 - **3.27.22** 已在 Windows、macOS、Linux 真机上验证。
 - **3.29.9** 已完成离线锚点试打，并在 Linux 上用真实 Tauri 窗口对官方安装包的独立解包副本完成汉化与还原（还原后引擎会改写的 4 个文件 sha256 与原版一致）。本次未做 macOS / Windows 原生窗口验证，不能视为全平台通过。
-- **3.28.7、3.29.15、3.30.8、3.30.14、3.31.11、3.31.15** 已完成离线锚点试打，尚未全量真机 UI 验证。离线比对不能等同于全真机覆盖。
+- **3.28.7、3.29.15、3.30.8、3.30.14、3.31.11、3.31.15、3.32.4、3.32.10、3.32.24、3.32.25、3.33.23** 已完成离线锚点试打，尚未全量真机 UI 验证。离线比对不能等同于全真机覆盖。
 
 更新的版本也能用，见上一条「兼容模式」。查看版本：Cursor 菜单 **帮助 → 关于**（Help → About）。
 
@@ -186,6 +186,21 @@ macOS 上仍有已知限制：**CS_KILLED / Code Signature Invalid 尚未完全�
 3.29.15、3.30.8 与 3.30.14 的离线校验均使用官方 Linux .deb、macOS universal zip 与 Windows x64 user-setup，三平台 workbench 与 NLS 文件一致（product.json commit 分别为 `86776fcb52ca505783155631089b65d646f9b030`、`4a44c846d0b817fab060823f93c63ea2861ac190`、`5f54c8173e5552412beb40702adac16275677fa0`）。3.30.8 / 3.30.14 额外补了 25 条词典；设置页有 3 条短标签（Low / Medium / High）因与枚举名碰撞，未收入静态替换，由 DOM 补漏处理。
 
 3.31.11 与 3.31.15 同样使用上述三类官方安装包离线校验（product.json commit 分别为 `52fdf018932f1335bc6dd36acc5e33d307591920`、`3eb8c13390837371c7c2f2013dc57fdbc802c750`），且各自三平台 workbench 与 NLS 文件 sha256 一致（两版 workbench 不同，NLS 相同）。离线试打：3.31.11 静态补丁 3600 处 + 片段 353 处 + NLS 1709 条，未命中 0；3.31.15 静态补丁 3617 处 + 片段 353 处 + NLS 1709 条，未命中 0。词典补丁在 3.31.11 一并完成（58 条词典 + 4 条模板：私有推理、远程控制配对与设备审批等），3.31.15 无需再补词典。两版设置页静态扫描均为 908/913（99.5%）：Low / Medium / High 仍因与枚举名碰撞不收入静态替换；「This computer」与 MCP 配置标签碰撞；另有一条由三元表达式拼出的复杂模板无法按简单模板收录。这 5 条均交 DOM 补漏。以上均为离线解包试打，尚未全量真机 UI 验证，不能等同于全真机覆盖。
+
+3.32.4 同样使用官方 Linux .deb、macOS universal zip 与 Windows x64 user-setup 离线校验（product.json commit `0925c4b8226c56947c43f0b555fb98e187a7e020`），三平台 workbench 与 NLS 文件 sha256 一致；离线试打静态补丁 3338 处 + 片段 392 处 + NLS 1663 条，未命中 0。本版补了 13 条词典和 30 条模板（设置目录里把产品名改成插值的文案、远程控制配对、.cursorignore 标签等）。设置页静态扫描 597/617（96.8%）。未覆盖的主要是 JSX 拆开的半句，以及 Low / Medium / High 与「This computer」（枚举名 / MCP 配置标签碰撞），均交 DOM 补漏。NLS 锚点沿用本机已有的语言包 `ms-ceintl.vscode-language-pack-zh-hans-1.128.0` 来区分语言包已覆盖的 key；Cursor 3.32.4 的内核是 VS Code 1.147.0，Open VSX 与 VS Marketplace 都没有 1.147.0 语言包。以上均为离线解包试打，尚未全量真机 UI 验证，不能等同于全真机覆盖。
+
+3.32.10 同样使用三类官方安装包离线校验（product.json commit `0d3b96e46ce65af82ed74bc6f14883b33e1a0590`），三平台 workbench 与 NLS 文件 sha256 一致；离线试打静态补丁 3342 处 + 片段 394 处 + NLS 1664 条，未命中 0。本版无需再补词典。设置页静态扫描 599/619（96.8%），缺口类型与 3.32.4 相同（JSX 拆句、Low / Medium / High、「This computer」），交 DOM 补漏。以上均为离线解包试打，尚未全量真机 UI 验证。
+
+3.32.24 同样使用三类官方安装包离线校验（product.json commit `35373c21b6adbc9abeeaff77fdc78e2c008ba8a0`）。该版本官方 macOS universal zip 解出的应用目录名是 `Grok Build.app`，但 `product.json` 仍是 Cursor 3.32.24，且三平台 workbench 与 NLS 文件 sha256 一致；离线试打静态补丁 3342 处 + 片段 394 处 + NLS 1676 条，未命中 0。本版无需再补词典。设置页静态扫描 599/619（96.8%）。以上均为离线解包试打，尚未全量真机 UI 验证。
+
+3.32.25 同样使用三类官方安装包离线校验（product.json commit `d3b7354f6e7809088c6623719f50cfbdf33a0480`）。macOS 官方 universal zip 解出的应用目录名同样是 `Grok Build.app`，product.json 为 Cursor 3.32.25；三平台 workbench 与 NLS 文件 sha256 一致。离线试打静态补丁 3342 处 + 片段 394 处 + NLS 1676 条，未命中 0。本版无需再补词典。设置页静态扫描 599/619（96.8%）。以上均为离线解包试打，尚未全量真机 UI 验证。
+
+3.33.23 同样使用三类官方安装包离线校验（product.json commit `2e11a4762cfadb754c867325465bb36973a214e0`）。macOS 官方 universal zip 解出的应用目录名是 `Grok Build.app`，product.json 为 Cursor 3.33.23；三平台 workbench 与 NLS 文件 sha256 一致。离线试打静态补丁 3343 处 + 片段 388 处 + NLS 1678 条，未命中 0。本版无需再补词典。设置页静态扫描 592/612（96.7%），未覆盖的仍是 JSX 拆句、Low / Medium / High、「This computer」，交 DOM 补漏。以上均为离线解包试打，尚未全量真机 UI 验证。
+
+
+
+
+
 
 过程记录与真实窗口截图见 `docs/images/ui-progressive/VERIFY.md`（`native-*.png` 才是原生窗口；无此前缀的是 Playwright 模拟渲染，不要当成原生）。README 里的工具界面图均来自上述 Linux 真实窗口，不是模拟渲染。
 

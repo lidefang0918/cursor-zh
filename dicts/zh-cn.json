@@ -1762,5 +1762,18 @@
   "Allow this device?": "允许此设备？",
   "It will be able to start, check, and reply to agents on this computer. Only allow it if your device shows this code:": "它将能够启动、查看并回复这台电脑上的智能体。请仅在你的设备显示此验证码时允许。",
   "Don’t allow": "不允许",
-  "Allowing…": "正在允许…"
+  "Allowing…": "正在允许…",
+  "Hierarchical .cursorignore": "分层 .cursorignore",
+  "Ignore Symlinks in .cursorignore Search": "在 .cursorignore 查找中忽略符号链接",
+  "Allow this device to pair?": "允许此设备配对？",
+  "Device Paired": "设备已配对",
+  "Prevent sleep": "阻止睡眠",
+  "Keep your computer awake and connected while plugged in.": "接通电源时让电脑保持唤醒并保持连接。",
+  "Scan to Pair Device": "扫码配对设备",
+  "Turn on to run agents from your phone": "开启后可从手机运行智能体",
+  "Can’t connect to device": "无法连接到设备",
+  "Copy to Clipboard": "复制到剪贴板",
+  "Couldn’t pair device": "设备配对失败",
+  "Pairing code": "配对码",
+  "Automatic Updates": "自动更新"
 }
