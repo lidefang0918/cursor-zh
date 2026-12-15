@@ -90,17 +90,17 @@
 
 ## 📥 下载安装
 
-到 [Releases](https://github.com/lidefang0918/cursor-zh/releases/latest) 下载最新版，按你的系统选一个文件：
+到 [Releases](https://github.com/lidefang0918/cursor-zh/releases/latest) 下载最新版，按你的系统选一个文件（表中链接都打开最新版发布页，文件名里的 `<版本>` 是工具版本号，当前为 0.2.7）：
 
 | 系统 | 下载 | 说明 |
 |---|---|---|
-| **Windows** 10/11 x64 | [安装版 setup.exe](https://github.com/lidefang0918/cursor-zh/releases/latest/download/cursor-zh-0.2.6-win-x64-setup.exe)（推荐，约 4 MB） | 安装后在开始菜单或桌面打开“Cursor 一键汉化” |
-| | [免安装版 portable.exe](https://github.com/lidefang0918/cursor-zh/releases/latest/download/cursor-zh-0.2.6-win-x64-portable.exe) | 双击就能用 |
-| | [命令行精简版 cli.zip](https://github.com/lidefang0918/cursor-zh/releases/latest/download/cursor-zh-0.2.6-win-x64-cli.zip)（不到 1 MB） | 解压后双击“一键汉化.bat” |
-| **macOS** | [dmg 安装包](https://github.com/lidefang0918/cursor-zh/releases/latest/download/cursor-zh-0.2.6-mac-universal.dmg)（推荐） | Apple 芯片和 Intel 通用，拖进“应用程序”即可 |
-| | [app.zip](https://github.com/lidefang0918/cursor-zh/releases/latest/download/cursor-zh-0.2.6-mac-universal.app.zip) | 解压后拖进“应用程序” |
-| **Linux** x86_64 | [deb 安装包](https://github.com/lidefang0918/cursor-zh/releases/latest/download/cursor-zh-0.2.6-linux-amd64.deb) | `sudo apt install ./cursor-zh-0.2.6-linux-amd64.deb`，之后在应用菜单打开或运行 `cursor-zh` |
-| | [AppImage](https://github.com/lidefang0918/cursor-zh/releases/latest/download/cursor-zh-0.2.6-linux-x86_64.AppImage) | `chmod +x` 后双击运行 |
+| **Windows** 10/11 x64 | [安装版 setup.exe](https://github.com/lidefang0918/cursor-zh/releases/latest)（推荐，约 4.8 MiB） | 下载 `cursor-zh-<版本>-win-x64-setup.exe`。安装后在开始菜单或桌面打开“Cursor 一键汉化” |
+| | [免安装版 portable.exe](https://github.com/lidefang0918/cursor-zh/releases/latest)（约 5.4 MiB） | 下载 `cursor-zh-<版本>-win-x64-portable.exe`，双击就能用 |
+| | [命令行精简版 cli.zip](https://github.com/lidefang0918/cursor-zh/releases/latest)（约 1.7 MiB） | 下载 `cursor-zh-<版本>-win-x64-cli.zip`，解压后双击“一键汉化.bat” |
+| **macOS** | [dmg 安装包](https://github.com/lidefang0918/cursor-zh/releases/latest)（推荐，约 7 MiB） | 下载 `cursor-zh-<版本>-mac-universal.dmg`。Apple 芯片和 Intel 通用，拖进“应用程序”即可 |
+| | [app.zip](https://github.com/lidefang0918/cursor-zh/releases/latest)（约 6.9 MiB） | 下载 `cursor-zh-<版本>-mac-universal.app.zip`，解压后拖进“应用程序” |
+| **Linux** x86_64 | [deb 安装包](https://github.com/lidefang0918/cursor-zh/releases/latest)（约 4.0 MiB） | 下载 `cursor-zh-<版本>-linux-amd64.deb`，执行 `sudo apt install ./cursor-zh-<版本>-linux-amd64.deb`（把 `<版本>` 换成实际下载到的版本号，当前为 0.2.7），之后在应用菜单打开或运行 `cursor-zh` |
+| | [AppImage](https://github.com/lidefang0918/cursor-zh/releases/latest)（约 79 MiB） | 下载 `cursor-zh-<版本>-linux-x86_64.AppImage`，`chmod +x` 后双击运行。体积较大是因为自带 WebKitGTK 等运行库 |
 
 想确认文件完整，可以用 [SHA256SUMS.txt](https://github.com/lidefang0918/cursor-zh/releases/latest/download/SHA256SUMS.txt) 核对。
 
