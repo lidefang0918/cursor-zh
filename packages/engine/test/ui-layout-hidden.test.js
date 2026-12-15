@@ -154,14 +154,19 @@ function measure(status, platform = 'linux') {
   if (webkit.ok) engines.push({ name: 'webkitgtk', data: webkit.data });
   if (chrome.ok) engines.push({ name: 'chrome', data: chrome.data });
   if (!engines.length) {
-    throw new Error(`布局探测失败 webkit=${webkit.error} chrome=${chrome.error}`);
+    // macOS CI 没有 WebKitGTK（gi）也没有 /usr/bin/google-chrome；这是 Linux 布局探测，缺引擎时跳过而不是让 mac 构建失败
+    const err = new Error(`布局探测失败 webkit=${webkit.error} chrome=${chrome.error}`);
+    err.code = 'LAYOUT_ENGINE_UNAVAILABLE';
+    throw err;
   }
   return engines;
 }
 
 describe('未找到 Cursor 时详细信息的真实布局', () => {
-  it('即使 hidden 属性已设，「详细信息」折叠在 WebKitGTK/Chrome 布局中也不应占位', () => {
-    const engines = measure(missingStatus);
+  it('即使 hidden 属性已设，「详细信息」折叠在 WebKitGTK/Chrome 布局中也不应占位', (tc) => {
+    let engines;
+    try { engines = measure(missingStatus); }
+    catch (e) { if (e.code === 'LAYOUT_ENGINE_UNAVAILABLE') return tc.skip(e.message); throw e; }
     assert.ok(engines.length >= 1);
     for (const { name, data } of engines) {
       assert.match(data.statusTitle, /未找到 Cursor/, `${name} 应为未找到状态`);
@@ -178,8 +183,10 @@ describe('未找到 Cursor 时详细信息的真实布局', () => {
     }
   });
 
-  it('已找到安装时「详细信息」折叠在布局中可见（不误伤其它情境）', () => {
-    const engines = measure(foundStatus);
+  it('已找到安装时「详细信息」折叠在布局中可见（不误伤其它情境）', (tc) => {
+    let engines;
+    try { engines = measure(foundStatus); }
+    catch (e) { if (e.code === 'LAYOUT_ENGINE_UNAVAILABLE') return tc.skip(e.message); throw e; }
     for (const { name, data } of engines) {
       assert.match(data.statusTitle, /还未汉化/, `${name} 应为还未汉化，实际 ${data.statusTitle}`);
       const detailsToggle = data.ids['toggle-details'];
