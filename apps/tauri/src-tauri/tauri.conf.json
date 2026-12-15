@@ -38,6 +38,7 @@
     ],
     "linux": {
       "deb": {
+        "desktopTemplate": "./linux/cursor-zh.desktop",
         "depends": [],
         "files": {
           "/usr/lib/cursor-zh-localizer/czl-apply": "../../../packages/engine/helper/czl-apply.sh",

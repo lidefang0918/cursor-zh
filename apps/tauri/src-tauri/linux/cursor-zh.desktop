@@ -1,0 +1,11 @@
+[Desktop Entry]
+Categories={{categories}}
+{{#if comment}}Comment={{comment}}
+{{/if}}Exec={{exec}}
+Icon={{icon}}
+StartupWMClass=cursor-zh
+Name={{name}}
+Name[zh_CN]=Cursor 一键汉化
+Name[zh]=Cursor 一键汉化
+Terminal=false
+Type=Application
