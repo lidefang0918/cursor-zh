@@ -34,7 +34,7 @@ describe('tauri ui', () => {
   });
   it('macOS 未找到 Cursor 时提示 /Applications，关闭说明是 ⌘Q 而不是强制结束', () => {
     const src = read('apps/desktop/renderer.js');
-    assert.match(src, /\/Applications\/Cursor\.app 或 ~\/Applications\/Cursor\.app/);
+    assert.match(src, /\/Applications\/Grok Build\.app 或 \/Applications\/Cursor\.app/);
     assert.match(src, /⌘Q 一样的方式请 Cursor 退出/);
     assert.match(src, /不要把已经检测到的安装刷成「未找到 Cursor」/);
   });

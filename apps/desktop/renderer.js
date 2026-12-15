@@ -29,10 +29,10 @@ const KIND = {
   'win-user': '用户级安装（%LOCALAPPDATA%\\Programs\\cursor，无需管理员）',
   'win-system': '系统级安装（Program Files，写入时需要管理员/UAC）',
   'win-other': 'Windows 其他位置安装',
-  'mac-applications': '/Applications 中的 Cursor.app',
-  'mac-user-applications': '~/Applications 中的 Cursor.app',
+  'mac-applications': '/Applications 中的 Grok Build.app / Cursor.app',
+  'mac-user-applications': '~/Applications 中的 Grok Build.app / Cursor.app',
   'mac-translocated': 'App 转移隔离路径（只读）',
-  'mac-other': '其他位置的 Cursor.app',
+  'mac-other': '其他位置的 Grok Build.app / Cursor.app',
 };
 const WIN = E.platform === 'win32';
 const DARWIN = E.platform === 'darwin';
@@ -170,7 +170,7 @@ function describeState(s) {
       notice('error', '未找到 Cursor', [WIN
         ? '支持的安装位置：%LOCALAPPDATA%\\Programs\\cursor（用户版安装包）、C:\\Program Files\\cursor（系统版安装包）。装好 Cursor 后点“刷新”。'
         : DARWIN
-          ? '支持的安装位置：/Applications/Cursor.app 或 ~/Applications/Cursor.app。装好后点“刷新”，或点“手动选择 Cursor.app”。'
+          ? '支持的安装位置：/Applications/Grok Build.app 或 /Applications/Cursor.app（以及对应的 ~/Applications）。装好后点“刷新”，或点“手动选择 .app”。'
           : '支持的安装位置：/usr/share/cursor（deb/rpm）、/opt/cursor、~/.local/share/cursor；AppImage 版放在 ~/Applications 或 ~/Downloads 后点“刷新”。',
       s.noRuntime ? '本工具借用 Cursor 自带的运行环境来执行汉化，所以需要先找到 Cursor。' : null].filter(Boolean),
       E.pickRoot ? [['手动选择 Cursor 安装位置…', pickRoot, true]] : []);

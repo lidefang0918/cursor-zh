@@ -95,7 +95,14 @@ describe('macOS: detection, paths, processes', () => {
   });
 
   it('classifies install locations, including App Translocation', async () => {
+assert.deepEqual(mac.macDefaultRoots({}, '/Users/u'), [
+      '/Applications/Grok Build.app/Contents',
+      '/Users/u/Applications/Grok Build.app/Contents',
+      '/Applications/Cursor.app/Contents',
+      '/Users/u/Applications/Cursor.app/Contents',
+    ]);
     assert.equal(mac.macInstallKind('/Applications/Cursor.app/Contents', '/Users/u'), 'mac-applications');
+    assert.equal(mac.macInstallKind('/Applications/Grok Build.app/Contents', '/Users/u'), 'mac-applications');
     assert.equal(mac.macInstallKind('/Users/u/Applications/Cursor.app/Contents', '/Users/u'), 'mac-user-applications');
     assert.equal(mac.macInstallKind('/private/var/folders/x/T/AppTranslocation/1234/d/Cursor.app/Contents', '/Users/u'), 'mac-translocated');
     const { home, root } = await setup();

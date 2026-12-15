@@ -26,10 +26,21 @@ get "https://downloads.cursor.com/aptrepo/pool/stable/c/cu/cursor_${V}_amd64.deb
 LROOT="$D/linux/usr/share/cursor"
 [ -d "$LROOT" ] || { rm -rf "$D/linux"; dpkg-deb -x "$D/cursor.deb" "$D/linux"; }
 COMMIT=$(node -e 'console.log(require(process.argv[1]).commit)' "$LROOT/resources/app/product.json")
-say "commit $COMMIT"
+VSCODE=$(node -e 'console.log(require(process.argv[1]).vscodeVersion||"")' "$LROOT/resources/app/product.json")
+say "commit $COMMIT（vscode $VSCODE）"
 
 if [ -f "$REPO/anchors/$V.json" ]; then say "anchors/$V.json 已存在，将按新词典重新生成"; fi
-python3 "$REPO/scripts/build-anchors.py" "$LROOT" > "$D/anchors-report.txt" 2>&1 || { cat "$D/anchors-report.txt"; die "生成锚点失败"; }
+# 语言包：优先精确 vscodeVersion；没有就用已安装的任意 ms-ceintl zh-hans（与以往 1.128.0 做法一致）
+LP=$(ls -d "$HOME/.cursor/extensions"/ms-ceintl.vscode-language-pack-zh-hans-"$VSCODE"* 2>/dev/null | tail -1)
+[ -n "$LP" ] || LP=$(ls -d "$HOME/.cursor/extensions"/ms-ceintl.vscode-language-pack-zh-hans-* 2>/dev/null | tail -1)
+LP_JSON=
+[ -n "$LP" ] && [ -f "$LP/translations/main.i18n.json" ] && LP_JSON="$LP/translations/main.i18n.json"
+if [ -n "$LP_JSON" ]; then
+  python3 "$REPO/scripts/build-anchors.py" "$LROOT" --langpack "$LP_JSON" > "$D/anchors-report.txt" 2>&1 || { cat "$D/anchors-report.txt"; die "生成锚点失败"; }
+else
+  say "⚠ 未找到语言包，锚点将不含 nls 段（校验可能失败）"
+  python3 "$REPO/scripts/build-anchors.py" "$LROOT" > "$D/anchors-report.txt" 2>&1 || { cat "$D/anchors-report.txt"; die "生成锚点失败"; }
+fi
 tail -1 "$D/anchors-report.txt"
 node "$REPO/scripts/build-manifest.mjs" >/dev/null   # 在线词典清单跟着更新（npm test 会校验）
 
@@ -37,17 +48,34 @@ SPECS="linux=linux:$LROOT"
 if [ "$ALL" = 1 ]; then
   # 下载路径里的 hash 和 product.json 的 commit 不一定相同，所以 Windows/macOS 地址从官方下载接口取；
   # 旧版本接口查不到，需要用 CZL_BASE=https://downloads.cursor.com/production/<hash> 指定
-  if [ -n "${CZL_BASE:-}" ]; then WURL="$CZL_BASE/win32/x64/user-setup/CursorUserSetup-x64-$V.exe"; MURL="$CZL_BASE/darwin/universal/Cursor-darwin-universal.zip"
-  elif [ "$V" = "$LATEST" ]; then WURL=$(api win32-x64-user downloadUrl); MURL=$(api darwin-universal downloadUrl | sed 's/\.dmg$/.zip/')
+  if [ -n "${CZL_BASE:-}" ]; then
+    WURL="$CZL_BASE/win32/x64/user-setup/CursorUserSetup-x64-$V.exe"
+    # 新包名 GrokBuild-*.zip；旧镜像仍可能是 Cursor-*.zip
+    if curl -sfI "$CZL_BASE/darwin/universal/GrokBuild-darwin-universal.zip" >/dev/null; then
+      MURL="$CZL_BASE/darwin/universal/GrokBuild-darwin-universal.zip"
+    else
+      MURL="$CZL_BASE/darwin/universal/Cursor-darwin-universal.zip"
+    fi
+  elif [ "$V" = "$LATEST" ]; then
+    WURL=$(api win32-x64-user downloadUrl)
+    # 接口常给 .dmg；优先改成同名 .zip（GrokBuild 或 Cursor）
+    MURL=$(api darwin-universal downloadUrl | sed 's/\.dmg$/.zip/')
   else die "$V 不是最新版，接口查不到 Windows/macOS 下载地址；请设置 CZL_BASE，或去掉 --all-platforms"; fi
   get "$MURL" "$D/mac-universal.zip"
   # 7zz 可能因框架里的多层符号链接报 exit 2 并跳过这些链接；Resources/app 仍可完整解出
-  if [ ! -d "$D/mac/Cursor.app/Contents/Resources/app" ]; then
+  # 3.32.24 起官方 zip 顶层是 Grok Build.app；更早或个别镜像仍可能是 Cursor.app
+  mac_app_root() {
+    for name in "Grok Build.app" "Cursor.app"; do
+      if [ -d "$D/mac/$name/Contents/Resources/app" ]; then echo "$D/mac/$name"; return 0; fi
+    done
+    return 1
+  }
+  if ! mac_app_root >/dev/null; then
     rm -rf "$D/mac"
     "$Z7" x -snl -y -o"$D/mac" "$D/mac-universal.zip" >/dev/null || true
-    [ -d "$D/mac/Cursor.app/Contents/Resources/app" ] || die "解包 macOS 安装包失败"
+    mac_app_root >/dev/null || die "解包 macOS 安装包失败（未找到 Grok Build.app / Cursor.app）"
   fi
-  MROOT="$D/mac/Cursor.app/Contents"
+  MROOT="$(mac_app_root)/Contents"
   SPECS="$SPECS mac=darwin:$MROOT"
   get "$WURL" "$D/win-user.exe"
   WROOT="$D/win/app"
