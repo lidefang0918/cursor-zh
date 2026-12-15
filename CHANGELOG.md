@@ -1,19 +1,24 @@
 # 更新日志
 
-## 未发布
+## v0.2.7 (2026-12-15)
 
 ### 修复
-- 修复 #22：Open VSX 没有与 Cursor 内核精确对应的语言包（例如 Cursor 3.32.25 / VS Code 1.147.0 对应的 1.147.0）时，不再整次失败。改为选用版本号不高于精确版本、且 `engines.vscode` 允许当前内核的最近语言包（实测 1.131.0 能装进 1.147.0，1.148.0 会被拒绝），并在日志中说明这不是精确版本。精确版本存在时仍走原来的缓存 / 随附 / 下载路径。网络失败且本地没有兼容回退时仍中止，安装文件不改。精确版本 404 且没有任何兼容回退时，继续完成 Cursor 自身文案的汉化，不安装语言包。
-
+- 修复 #22：Open VSX 没有与 Cursor 内核精确对应的语言包时，不再整次失败。改为选用版本号不高于精确版本、且 engines.vscode 允许当前内核的最近语言包；精确版本存在时仍走原来的路径。网络失败且本地没有兼容回退时仍中止。精确版本 404 且没有任何兼容回退时，继续完成 Cursor 自身文案的汉化，不安装语言包。
+- macOS 自动检测同时识别 Grok Build.app 与 Cursor.app（系统与用户 Applications）。Windows 注册表卸载项也接受 DisplayName 以 Grok Build 开头的安装。
+- scripts/new-version.sh 解包 macOS 安装包时接受顶层目录名 Grok Build.app / Cursor.app，并兼容 GrokBuild-darwin-universal.zip 下载名。
 
 ### 新增适配
-- 完整锚点文件新增 **Cursor 3.31.11**（commit `52fdf018932f1335bc6dd36acc5e33d307591920`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3600 处 + 片段 353 处 + NLS 1709 条，未命中 0；三平台 workbench 与 NLS 文件 sha256 一致。补了私有推理、远程控制配对与设备审批等 58 条词典和 4 条模板。设置页静态扫描 908/913（99.5%）；Low / Medium / High、「This computer」以及一条复杂模板未做静态替换，由 DOM 补漏。尚未全量真机 UI 验证。
-- 完整锚点文件新增 **Cursor 3.31.15**（commit `3eb8c13390837371c7c2f2013dc57fdbc802c750`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3617 处 + 片段 353 处 + NLS 1709 条，未命中 0；三平台 workbench 与 NLS 文件 sha256 一致。本版无需再补词典；设置页覆盖与 3.31.11 相同（908/913，未静态替换 Low / Medium / High、「This computer」及一条复杂模板）。尚未全量真机 UI 验证。
-- 完整锚点文件新增 **Cursor 3.32.4**（commit `0925c4b8226c56947c43f0b555fb98e187a7e020`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3338 处 + 片段 392 处 + NLS 1663 条，未命中 0；三平台 workbench 与 NLS 文件 sha256 一致。补了 13 条词典和 30 条模板。设置页静态扫描 597/617（96.8%）；JSX 拆句、Low / Medium / High、「This computer」未做静态替换，由 DOM 补漏。尚未全量真机 UI 验证。
-- 完整锚点文件新增 **Cursor 3.32.10**（commit `0d3b96e46ce65af82ed74bc6f14883b33e1a0590`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3342 处 + 片段 394 处 + NLS 1664 条，未命中 0；三平台 workbench 与 NLS 文件 sha256 一致。本版无需再补词典。设置页静态扫描 599/619（96.8%）。尚未全量真机 UI 验证。
-- 完整锚点文件新增 **Cursor 3.32.24**（commit `35373c21b6adbc9abeeaff77fdc78e2c008ba8a0`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3342 处 + 片段 394 处 + NLS 1676 条，未命中 0；三平台一致。macOS 官方包内应用目录名为 `Grok Build.app`，product.json 仍为 Cursor 3.32.24。本版无需再补词典。尚未全量真机 UI 验证。
-- 完整锚点文件新增 **Cursor 3.32.25**（commit `d3b7354f6e7809088c6623719f50cfbdf33a0480`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3342 处 + 片段 394 处 + NLS 1676 条，未命中 0；三平台一致。macOS 官方包内应用目录名为 `Grok Build.app`。本版无需再补词典。尚未全量真机 UI 验证。
-- 完整锚点文件新增 **Cursor 3.33.23**（commit `2e11a4762cfadb754c867325465bb36973a214e0`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3343 处 + 片段 388 处 + NLS 1678 条，未命中 0；三平台一致。macOS 官方包内应用目录名为 `Grok Build.app`。本版无需再补词典。设置页静态扫描 592/612（96.7%）。尚未全量真机 UI 验证。
+- 完整锚点文件新增 **Cursor 3.31.11、3.31.15、3.32.4、3.32.10、3.32.24、3.32.25、3.33.23**（此前已在 main，本 Release 一并发布；离线试打结果见历史提交说明）。
+- 完整锚点文件新增 **Cursor 3.33.38**（commit `a8bfc87b85413db79ee7568771c0de26b85f5150`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3343 处 + 片段 388 处 + NLS 1679 条，未命中 0；三平台 workbench 与 NLS 文件 sha256 一致。本版无需再补词典。尚未全量真机 UI 验证。
+- 完整锚点文件新增 **Cursor 3.34.8**（commit `c46d33c724e6701d300a14fedf90b9b3af416370`）与 **3.34.14**（commit `7150af14776f93fecc5aa6e07b0ad37930f6e920`）。Linux 官方 .deb 离线试打通过：静态补丁 3324 处 + 片段 373 处 + NLS 1651 条，未命中 0。官方 CDN 上这两个版本的 macOS / Windows 包已不可用，未做三平台解包；锚点仍按三平台共用。本版无需再补词典。尚未全量真机 UI 验证。
+- 完整锚点文件新增 **Cursor 3.34.23**（commit `33714e40ca193af7d35bce37ea8f21bc8f26ec30`）。Linux / macOS / Windows 官方安装包离线试打通过：静态补丁 3324 处 + 片段 373 处 + NLS 1651 条，未命中 0；三平台一致。macOS 官方包内应用目录名为 Grok Build.app。本版无需再补词典。
+
+### Linux 真机验证（非全平台）
+- 在 box 上安装官方 Cursor / Grok Build 3.34.23 deb，完成汉化与还原；还原后引擎改写的 4 个文件 sha256 与原版一致。
+- 未做 macOS / Windows 原生窗口验证。
+
+### 已知限制
+- **CS_KILLED（Code Signature Invalid）**：尚未完全修复。更新 Cursor 前请先「还原英文」。
 
 ## v0.2.6 (2026-11-16)
 

@@ -26,7 +26,14 @@ export const LOCAL_SIGN_IDENTITY = 'cursor-zh-local';
 export const appPathOf = (root) => (/\.app\/Contents\/?$/.test(root) ? root.replace(/\/Contents\/?$/, '') : null);
 
 export function macDefaultRoots(env, home) {
-  return ['/Applications/Cursor.app/Contents', path.join(home, 'Applications/Cursor.app/Contents')];
+  // 3.32.24 起官方 macOS 包目录名是 Grok Build.app；原地更新的仍可能叫 Cursor.app
+  const apps = ['Grok Build.app', 'Cursor.app'];
+  const out = [];
+  for (const name of apps) {
+    out.push(`/Applications/${name}/Contents`);
+    out.push(path.join(home, 'Applications', name, 'Contents'));
+  }
+  return out;
 }
 
 export function macDefaultPaths(home) {

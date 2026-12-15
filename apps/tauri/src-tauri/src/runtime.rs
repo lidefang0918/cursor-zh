@@ -54,8 +54,11 @@ fn default_roots() -> Vec<PathBuf> {
         if let Some(l) = std::env::var_os("LOCALAPPDATA") { v.push(PathBuf::from(l).join("Programs").join("cursor")); }
         for k in ["ProgramFiles", "ProgramW6432"] { if let Some(p) = std::env::var_os(k) { v.push(PathBuf::from(p).join("cursor")); } }
     } else if cfg!(target_os = "macos") {
-        v.push("/Applications/Cursor.app/Contents".into());
-        v.push(h.join("Applications/Cursor.app/Contents"));
+        // 3.32.24 起官方包目录名是 Grok Build.app；原地更新的仍可能叫 Cursor.app
+        for name in ["Grok Build.app", "Cursor.app"] {
+            v.push(format!("/Applications/{name}/Contents").into());
+            v.push(h.join("Applications").join(name).join("Contents"));
+        }
     } else {
         for p in ["/usr/share/cursor", "/opt/cursor", "/opt/Cursor"] { v.push(p.into()); }
         v.push(h.join(".local/share/cursor"));

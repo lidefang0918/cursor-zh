@@ -148,13 +148,13 @@ fn copy_text(app: AppHandle, text: String) -> Result<bool, String> {
     Ok(true)
 }
 
-/// 手动选安装位置：Windows/Linux 选文件夹；macOS 选 Cursor.app（返回 .app/Contents，与引擎的安装根约定一致）
+/// 手动选安装位置：Windows/Linux 选文件夹；macOS 选 Grok Build.app / Cursor.app（返回 .app/Contents，与引擎的安装根约定一致）
 #[tauri::command]
 async fn pick_root(app: AppHandle) -> Option<String> {
     use tauri_plugin_dialog::DialogExt;
-    let d = app.dialog().file().set_title("选择 Cursor 安装位置");
+    let d = app.dialog().file().set_title("选择 Grok Build / Cursor 安装位置");
     let picked = if cfg!(target_os = "macos") {
-        d.add_filter("Cursor.app", &["app"]).set_directory("/Applications").blocking_pick_file()
+        d.add_filter("Grok Build / Cursor.app", &["app"]).set_directory("/Applications").blocking_pick_file()
     } else {
         d.blocking_pick_folder()
     }?;

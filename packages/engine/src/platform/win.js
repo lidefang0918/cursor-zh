@@ -43,7 +43,7 @@ export async function winRegistryRoots({ runner = defaultRun } = {}) {
     for (const e of parseRegQuery(r.stdout)) {
       const name = e.values.DisplayName ?? '';
       const loc = (e.values.InstallLocation ?? '').replace(/^"|"$/g, '').replace(/[\\/]+$/, '');
-      if (/^Cursor\b/i.test(name) && loc) out.push({ root: loc, hive: k.slice(0, 4), displayName: name, version: e.values.DisplayVersion ?? null });
+      if (/^(Cursor|Grok Build)\b/i.test(name) && loc) out.push({ root: loc, hive: k.slice(0, 4), displayName: name, version: e.values.DisplayVersion ?? null });
     }
   }
   return out;
