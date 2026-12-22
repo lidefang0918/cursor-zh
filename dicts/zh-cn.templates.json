@@ -96,6 +96,8 @@
     "Remote Control is on in another ${1} window.": "远程控制已在另一个 ${1} 窗口中开启。",
     "Could not load ${1} settings search. Try again later.": "无法加载 ${1} 设置搜索。请稍后重试。",
     "Couldn't reach ${1}. Try again.": "无法连接到 ${1}。请重试。",
-    "Automatically update ${1} while you're away": "在你离开时自动更新 ${1}"
+    "Automatically update ${1} while you're away": "在你离开时自动更新 ${1}",
+    "Improve ${1} for everyone": "帮助所有人改进 ${1}",
+    "Improve ${1} for everyone. Prompts and limited telemetry may also be shared with model providers when you explicitly select their models": "帮助所有人改进 ${1}。当你明确选择模型提供商的模型时，提示词和有限的遥测数据也可能会共享给对方"
   }
 }

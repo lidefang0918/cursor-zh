@@ -47,14 +47,21 @@ jobs:
           if [ "$RUNNER_OS" = macOS ]; then
             M=$B/universal-apple-darwin/release/bundle
             codesign --verify --deep --verbose=2 "$M"/macos/*.app || true
-            (cd "$M/macos" && ditto -c -k --sequesterRsrc --keepParent *.app "$GITHUB_WORKSPACE/out/cursor-zh-0.2.7-mac-universal.app.zip")
-            cp "$M"/dmg/*.dmg out/cursor-zh-0.2.7-mac-universal.dmg
+            (cd "$M/macos" && ditto -c -k --sequesterRsrc --keepParent *.app "$GITHUB_WORKSPACE/out/cursor-zh-0.2.8-mac-universal.app.zip")
+            cp "$M"/dmg/*.dmg out/cursor-zh-0.2.8-mac-universal.dmg
           elif [ "$RUNNER_OS" = Windows ]; then
-            cp $B/release/bundle/nsis/*-setup.exe out/cursor-zh-0.2.7-win-x64-setup.exe
-            cp $B/release/cursor-zh.exe out/cursor-zh-0.2.7-win-x64-portable.exe
+            cp $B/release/bundle/nsis/*-setup.exe out/cursor-zh-0.2.8-win-x64-setup.exe
+            cp $B/release/cursor-zh.exe out/cursor-zh-0.2.8-win-x64-portable.exe
           else
-            cp $B/release/bundle/deb/*.deb out/cursor-zh-0.2.7-linux-amd64.deb
-            cp $B/release/bundle/appimage/*.AppImage out/cursor-zh-0.2.7-linux-x86_64.AppImage
+            cp $B/release/bundle/deb/*.deb out/cursor-zh-0.2.8-linux-amd64.deb
+            # Tauri AppImage 无 desktopTemplate，补写中文桌面名后用其缓存的 plugin 重打包
+            APPDIR=$(ls -d $B/release/bundle/appimage/*.AppDir | head -n1)
+            for df in "$APPDIR"/*.desktop "$APPDIR"/usr/share/applications/*.desktop; do
+              [ -f "$df" ] || continue
+              grep -q '^Name\[zh_CN\]=' "$df" || python3 -c 'import sys; p=sys.argv[1]; s=open(p,encoding="utf-8").read(); open(p,"w",encoding="utf-8").write(s.replace("Name=CursorZh\n","Name=CursorZh\nName[zh_CN]=Cursor 一键汉化\nName[zh]=Cursor 一键汉化\n",1))' "$df"
+            done
+            chmod -R a+rX "$APPDIR"
+            APPIMAGE_EXTRACT_AND_RUN=1 ARCH=x86_64 OUTPUT="$GITHUB_WORKSPACE/out/cursor-zh-0.2.8-linux-x86_64.AppImage" "$HOME/.cache/tauri/linuxdeploy-plugin-appimage.AppImage" --appdir "$APPDIR"
           fi
           # Windows 的 Git Bash 没有 shasum，优先用 sha256sum
           (cd out && if command -v sha256sum >/dev/null; then sha256sum *; else shasum -a 256 *; fi | tee SHA256SUMS-${{ runner.os }}.txt)

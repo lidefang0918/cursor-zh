@@ -10,7 +10,7 @@
 [![下载量](https://img.shields.io/github/downloads/lidefang0918/cursor-zh/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2ea44f)](https://github.com/lidefang0918/cursor-zh/releases)
 [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-yellow)](LICENSE)
 [![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#-下载安装)
-[![Cursor](https://img.shields.io/badge/Cursor-3.27.14%20%E2%80%93%203.34.23%EF%BC%8818%20%E4%B8%AA%E7%89%88%E6%9C%AC%EF%BC%89-000000)](#支持哪些-cursor-版本)
+[![Cursor](https://img.shields.io/badge/Cursor-3.27.14%20%E2%80%93%203.35.11%EF%BC%8820%20%E4%B8%AA%E7%89%88%E6%9C%AC%EF%BC%89-000000)](#支持哪些-cursor-版本)
 
 [下载](#-下载安装) · [使用步骤](#-使用步骤) · [常见问题](#-常见问题) · [反馈](https://github.com/lidefang0918/cursor-zh/issues)
 
@@ -90,7 +90,7 @@
 
 ## 📥 下载安装
 
-到 [Releases](https://github.com/lidefang0918/cursor-zh/releases/latest) 下载最新版，按你的系统选一个文件（表中链接都打开最新版发布页，文件名里的 `<版本>` 是工具版本号，当前为 0.2.7）：
+到 [Releases](https://github.com/lidefang0918/cursor-zh/releases/latest) 下载最新版，按你的系统选一个文件（表中链接都打开最新版发布页，文件名里的 `<版本>` 是工具版本号，当前为 0.2.8）：
 
 | 系统 | 下载 | 说明 |
 |---|---|---|
@@ -99,7 +99,7 @@
 | | [命令行精简版 cli.zip](https://github.com/lidefang0918/cursor-zh/releases/latest)（约 1.7 MiB） | 下载 `cursor-zh-<版本>-win-x64-cli.zip`，解压后双击“一键汉化.bat” |
 | **macOS** | [dmg 安装包](https://github.com/lidefang0918/cursor-zh/releases/latest)（推荐，约 7 MiB） | 下载 `cursor-zh-<版本>-mac-universal.dmg`。Apple 芯片和 Intel 通用，拖进“应用程序”即可 |
 | | [app.zip](https://github.com/lidefang0918/cursor-zh/releases/latest)（约 6.9 MiB） | 下载 `cursor-zh-<版本>-mac-universal.app.zip`，解压后拖进“应用程序” |
-| **Linux** x86_64 | [deb 安装包](https://github.com/lidefang0918/cursor-zh/releases/latest)（约 4.0 MiB） | 下载 `cursor-zh-<版本>-linux-amd64.deb`，执行 `sudo apt install ./cursor-zh-<版本>-linux-amd64.deb`（把 `<版本>` 换成实际下载到的版本号，当前为 0.2.7），之后在应用菜单打开或运行 `cursor-zh` |
+| **Linux** x86_64 | [deb 安装包](https://github.com/lidefang0918/cursor-zh/releases/latest)（约 4.0 MiB） | 下载 `cursor-zh-<版本>-linux-amd64.deb`，执行 `sudo apt install ./cursor-zh-<版本>-linux-amd64.deb`（把 `<版本>` 换成实际下载到的版本号，当前为 0.2.8），之后在应用菜单打开或运行 `cursor-zh` |
 | | [AppImage](https://github.com/lidefang0918/cursor-zh/releases/latest)（约 79 MiB） | 下载 `cursor-zh-<版本>-linux-x86_64.AppImage`，`chmod +x` 后双击运行。体积较大是因为自带 WebKitGTK 等运行库 |
 
 想确认文件完整，可以用 [SHA256SUMS.txt](https://github.com/lidefang0918/cursor-zh/releases/latest/download/SHA256SUMS.txt) 核对。
@@ -172,11 +172,11 @@ macOS 上仍有已知限制：**CS_KILLED / Code Signature Invalid 尚未完全�
 
 ### 支持哪些 Cursor 版本？
 
-目前有完整锚点文件的版本：**3.27.14、3.27.22、3.28.7、3.29.9、3.29.15、3.30.8、3.30.14、3.31.11、3.31.15、3.32.4、3.32.10、3.32.24、3.32.25、3.33.23、3.33.38、3.34.8、3.34.14、3.34.23**。
+目前有完整锚点文件的版本：**3.27.14、3.27.22、3.28.7、3.29.9、3.29.15、3.30.8、3.30.14、3.31.11、3.31.15、3.32.4、3.32.10、3.32.24、3.32.25、3.33.23、3.33.38、3.34.8、3.34.14、3.34.23、3.35.4、3.35.11**。
 
 - **3.27.22** 已在 Windows、macOS、Linux 真机上验证。
 - **3.29.9** 已完成离线锚点试打，并在 Linux 上用真实 Tauri 窗口对官方安装包的独立解包副本完成汉化与还原（还原后引擎会改写的 4 个文件 sha256 与原版一致）。本次未做 macOS / Windows 原生窗口验证，不能视为全平台通过。
-- **3.28.7、3.29.15、3.30.8、3.30.14、3.31.11、3.31.15、3.32.4、3.32.10、3.32.24、3.32.25、3.33.23、3.33.38、3.34.8、3.34.14、3.34.23** 已完成离线锚点试打，尚未全量真机 UI 验证。离线比对不能等同于全真机覆盖。
+- **3.28.7、3.29.15、3.30.8、3.30.14、3.31.11、3.31.15、3.32.4、3.32.10、3.32.24、3.32.25、3.33.23、3.33.38、3.34.8、3.34.14、3.34.23、3.35.4、3.35.11** 已完成离线锚点试打，尚未全量真机 UI 验证。离线比对不能等同于全真机覆盖。
 
 更新的版本也能用，见上一条「兼容模式」。查看版本：Cursor 菜单 **帮助 → 关于**（Help → About）。
 
@@ -202,6 +202,8 @@ macOS 上仍有已知限制：**CS_KILLED / Code Signature Invalid 尚未完全�
 3.34.8（commit `c46d33c724e6701d300a14fedf90b9b3af416370`）与 3.34.14（commit `7150af14776f93fecc5aa6e07b0ad37930f6e920`）使用官方 Linux .deb 离线试打通过：静态补丁 3324 处 + 片段 373 处 + NLS 1651 条，未命中 0。本版无需再补词典。官方 CDN 上已查不到这两个版本的 macOS / Windows 安装包（产品 commit 及邻近末字节变体均 403），故未重复三平台解包；锚点仍按三平台共用发布。尚未全量真机 UI 验证。
 
 3.34.23 使用三类官方安装包离线校验（product.json commit `33714e40ca193af7d35bce37ea8f21bc8f26ec30`；CDN 路径 hash `…ec32`）。macOS 官方 universal zip 解出的应用目录名是 `Grok Build.app`；三平台 workbench 与 NLS 文件 sha256 一致。离线试打静态补丁 3324 处 + 片段 373 处 + NLS 1651 条，未命中 0。本版无需再补词典。另在 Linux box 上对官方 deb 安装的 3.34.23 完成汉化与还原，还原后 4 个引擎改写文件 sha256 与原版一致。尚未做 macOS / Windows 原生窗口验证。
+
+3.35.4 使用 Linux 官方 .deb 离线校验（product.json commit `212f328bc5d0111a7380463c78912885b648b440`），3.35.11 使用 Linux 官方 .deb 与 macOS 官方 universal zip 离线校验（product.json commit `5f33098fd15d430a926ed47b4670d4ee2d1ee800`；CDN 路径 hash `…ee805`；macOS 解出 `Grok Build.app`，Linux 与 macOS 的 workbench 及 NLS 文件 sha256 一致；Windows 安装包因本机 innoextract 版本限制未解包）。两版离线试打均为静态补丁 3330 处 + 片段 373 处 + NLS 1647 条，未命中 0；补了按需用量与网关等 12 条词典及 2 条模板。另在 Linux box 上对 3.35.11 独立副本完成汉化与还原，还原后 4 个引擎改写文件 sha256 与原版一致。尚未做 macOS / Windows 原生窗口验证。
 
 
 
