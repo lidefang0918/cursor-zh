@@ -44,7 +44,7 @@ fi
 tail -1 "$D/anchors-report.txt"
 node "$REPO/scripts/build-manifest.mjs" >/dev/null   # 在线词典清单跟着更新（npm test 会校验）
 
-SPECS="linux=linux:$LROOT"
+set -- "linux=linux:$LROOT"
 if [ "$ALL" = 1 ]; then
   # 下载路径里的 hash 和 product.json 的 commit 不一定相同，所以 Windows/macOS 地址从官方下载接口取；
   # 旧版本接口查不到，需要用 CZL_BASE=https://downloads.cursor.com/production/<hash> 指定
@@ -76,7 +76,7 @@ if [ "$ALL" = 1 ]; then
     mac_app_root >/dev/null || die "解包 macOS 安装包失败（未找到 Grok Build.app / Cursor.app）"
   fi
   MROOT="$(mac_app_root)/Contents"
-  SPECS="$SPECS mac=darwin:$MROOT"
+  set -- "$@" "mac=darwin:$MROOT"
   get "$WURL" "$D/win-user.exe"
   WROOT="$D/win/app"
   if [ ! -d "$WROOT/resources" ]; then
@@ -99,11 +99,11 @@ if [ "$ALL" = 1 ]; then
       [ "$a" = "$w" ] && say "Linux / Windows 一致：$f" || say "⚠ Windows 与 Linux 不同：$f（需要 --platform win32 单独生成锚点）"
     fi
   done
-  [ -d "$WROOT/resources" ] && SPECS="$SPECS win=win32:$WROOT"
+  [ -d "$WROOT/resources" ] && set -- "$@" "win=win32:$WROOT"
 fi
 
 # shellcheck disable=SC2086
-node "$REPO/scripts/verify-platform-trees.mjs" $SPECS > "$D/verify.log" 2>&1 && say "全流程校验通过（$D/verify.log）" || { tail -20 "$D/verify.log"; die "全流程校验未通过"; }
+node "$REPO/scripts/verify-platform-trees.mjs" "$@" > "$D/verify.log" 2>&1 && say "全流程校验通过（$D/verify.log）" || { tail -20 "$D/verify.log"; die "全流程校验未通过"; }
 (cd "$REPO" && npm test --silent > "$D/test.log" 2>&1) && say "npm test 通过" || { tail -30 "$D/test.log"; die "npm test 未通过"; }
 
 # 两个 bundle 里都找不到的词条（只在一个 bundle 里出现是正常的）

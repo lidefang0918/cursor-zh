@@ -1,5 +1,25 @@
 # 更新日志
 
+## v0.2.8 (2026-12-22)
+
+### 新增适配
+- 完整锚点文件新增 **Cursor 3.35.4**（commit `212f328bc5d0111a7380463c78912885b648b440`）。Linux 官方 .deb 离线试打通过：静态补丁 3330 处 + 片段 373 处 + NLS 1647 条，未命中 0。
+- 完整锚点文件新增 **Cursor 3.35.11**（commit `5f33098fd15d430a926ed47b4670d4ee2d1ee800`）。Linux 官方 .deb 与 macOS 官方 universal zip（`Grok Build.app`）离线试打通过：静态补丁 3330 处 + 片段 373 处 + NLS 1647 条，未命中 0；Linux 与 macOS 的 workbench 及 NLS 文件 sha256 一致。
+- 补了按需用量、LLM 网关密钥、智能体输出隐藏与品牌模板等 12 条词典及 2 条模板，设置页静态覆盖率 597/615（97.1%）。
+- 修复 `scripts/new-version.sh` 在 macOS 应用目录为 `Grok Build.app`（含空格）时路径被拆词的问题。
+
+### 打包与文档
+- Windows 命令行包 `使用说明.txt` 正式随 v0.2.8 发布，支持范围更新至 3.27.14 – 3.35.11，移除了旧版 0.1.0 测试文案。
+- Linux deb 与 AppImage 桌面入口均在中文环境下显示「Cursor 一键汉化」（保留 `Name=CursorZh`、包名与安装路径不变）。
+- README 下载链接统一指向最新 Release 页面，体积按实测大小更新。
+
+### Linux 副本验证（非全平台）
+- 在 box 上对官方 Cursor / Grok Build 3.35.11 独立副本完成汉化与还原；还原后引擎改写的 4 个文件 sha256 与原版逐字节一致。
+- 未做 macOS / Windows 原生窗口验证。
+
+### 已知限制
+- **CS_KILLED（Code Signature Invalid）**：尚未完全修复。更新 Cursor 前请先「还原英文」。
+
 ## v0.2.7 (2026-12-15)
 
 ### 修复

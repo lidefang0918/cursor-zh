@@ -1775,5 +1775,17 @@
   "Copy to Clipboard": "复制到剪贴板",
   "Couldn’t pair device": "设备配对失败",
   "Pairing code": "配对码",
-  "Automatic Updates": "自动更新"
+  "Automatic Updates": "自动更新",
+  "Hidden from agent output": "对智能体输出隐藏",
+  "Configure the API key for the LLM gateway": "配置 LLM 网关的 API 密钥",
+  "Allow additional usage": "允许额外用量",
+  "Go beyond included usage limits. Additional usage is billed in arrears.": "超出包含的用量上限。额外用量按后付费结算。",
+  "Monthly spend limit": "每月消费上限",
+  "A monthly spend limit for your on-demand usage.": "按需用量的每月消费上限。",
+  "No limit": "无上限",
+  "Couldn't turn off additional usage. Try again.": "无法关闭额外用量，请重试。",
+  "Couldn't turn on additional usage. Try again.": "无法开启额外用量，请重试。",
+  "Ask a team billing admin to add a payment method before enabling on-demand.": "开启按需用量前，请让团队账单管理员添加付款方式。",
+  "This chart shows on-demand usage only. Your organization's plan includes usage that is not shown here. For included usage, ask your admin or check your organization's dashboard.": "此图表仅显示按需用量。你的组织套餐中包含的用量不在此显示。如需查看包含的用量，请询问管理员或查看组织控制台。",
+  "This computer": "这台电脑"
 }
