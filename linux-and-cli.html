@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux 安装卸载、Windows 命令行版（cli.zip）与 SHA256 校验指南 — cursor-zh</title>
+<meta name="description" content="cursor-zh v0.2.8 进阶使用指南：Linux deb / AppImage 安装与卸载、Windows 命令行精简版（cli.zip）免装 Node 一键汉化与还原，以及用 SHA256SUMS.txt 校验安装包完整性。">
+<meta name="keywords" content="Cursor Linux 汉化, Cursor AppImage 汉化, Cursor 命令行汉化, cursor-zh cli.zip, SHA256SUMS 校验">
+<link rel="canonical" href="https://lidefang0918.github.io/cursor-zh/linux-and-cli.html">
+<link rel="icon" href="https://lidefang0918.github.io/cursor-zh/assets/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Linux 安装卸载、Windows 命令行版与 SHA256 校验指南 — cursor-zh">
+<meta property="og:description" content="Linux deb / AppImage 选型与卸载、Windows 命令行精简版 cli.zip 使用方法，以及 SHA256SUMS.txt 完整性校验命令。">
+<meta property="og:url" content="https://lidefang0918.github.io/cursor-zh/linux-and-cli.html">
+<link rel="stylesheet" href="https://lidefang0918.github.io/cursor-zh/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "cursor-zh Linux 安装卸载、Windows 命令行版与 SHA256 校验指南",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "url": "https://lidefang0918.github.io/cursor-zh/linux-and-cli.html",
+  "author": {"@type": "Person", "name": "lidefang0918"},
+  "about": {"@type": "SoftwareApplication", "name": "Cursor 一键汉化 (cursor-zh)", "softwareVersion": "0.2.8"}
+}
+</script>
+</head>
+<body>
+<header><nav class="nav">
+<a class="logo" href="https://lidefang0918.github.io/cursor-zh/"><img src="https://lidefang0918.github.io/cursor-zh/assets/icon.png" alt="Cursor 一键汉化图标">Cursor 一键汉化</a>
+<a href="https://lidefang0918.github.io/cursor-zh/">首页</a>
+<a href="https://lidefang0918.github.io/cursor-zh/install.html">安装与还原</a>
+<a href="https://lidefang0918.github.io/cursor-zh/linux-and-cli.html">Linux 与 CLI</a>
+<a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容</a>
+<a href="https://lidefang0918.github.io/cursor-zh/faq.html">常见问题</a>
+<a href="https://github.com/lidefang0918/cursor-zh">GitHub 源码</a>
+<a href="https://github.com/lidefang0918/cursor-zh/releases/latest">下载 v0.2.8</a>
+</nav></header>
+<main>
+<h1>Linux 安装卸载、Windows 命令行版与 SHA256 校验指南</h1>
+<p>本页基于 <code>cursor-zh</code> <strong>v0.2.8</strong> 官方发布包与 <code>packaging/win-cli/readme.txt</code> 整理，适合 Linux 桌面开发者、偏好轻量批处理的 Windows 用户，以及下载后需要校验文件哈希的开发者。</p>
+
+<section id="linux">
+<h2>一、Linux 安装与卸载（deb / AppImage）</h2>
+<p><code>cursor-zh</code> 支持 Linux x86_64 环境下通过 <strong>deb、rpm 或 AppImage</strong> 安装的 Cursor。v0.2.8 提供两种 Linux 产物：</p>
+<table>
+<thead><tr><th>产物</th><th>体积</th><th>适用场景</th></tr></thead>
+<tbody>
+<tr><td><code>cursor-zh-0.2.8-linux-amd64.deb</code></td><td>约 4.1 MiB</td><td>Debian / Ubuntu 及衍生发行版，体积小，复用系统 WebKitGTK。v0.2.8 已将桌面菜单入口名称统一为中文「Cursor 一键汉化」。</td></tr>
+<tr><td><code>cursor-zh-0.2.8-linux-x86_64.AppImage</code></td><td>约 79 MiB</td><td>全发行版免安装（Arch / Fedora / openSUSE / 缺少新版 WebKitGTK 的系统），自带 WebKitGTK 运行时。</td></tr>
+</tbody>
+</table>
+
+<h3>1. 安装与运行</h3>
+<pre><code># Debian / Ubuntu（deb 安装版）
+sudo apt install ./cursor-zh-0.2.8-linux-amd64.deb
+
+# 通用 Linux（AppImage 免安装版）
+chmod +x cursor-zh-0.2.8-linux-x86_64.AppImage
+./cursor-zh-0.2.8-linux-x86_64.AppImage</code></pre>
+
+<h3>2. 还原与卸载</h3>
+<div class="note"><strong>卸载前务必先「还原英文」</strong>：打开「Cursor 一键汉化」点击「还原英文」并确认，确保 Cursor 原版文件已恢复，再卸载本工具。</div>
+<pre><code># 卸载 deb 安装版
+sudo apt remove cursor-zh
+
+# 删除 AppImage（直接删除文件即可）
+rm -f cursor-zh-0.2.8-linux-x86_64.AppImage</code></pre>
+<p>Linux 下的日志与备份目录位于 <code>~/.config/cursor-zh-localizer</code>。</p>
+</section>
+
+<section id="win-cli">
+<h2>二、Windows 命令行精简版（cli.zip）使用说明</h2>
+<p>如果不想安装桌面端，可以下载约 1.8 MiB 的 <code>cursor-zh-0.2.8-win-x64-cli.zip</code>。它直接借用 Cursor 自带的运行环境（<code>ELECTRON_RUN_AS_NODE=1</code>，不修改主程序），<strong>不需要另外安装 Node.js</strong>，同时支持用户版（<code>%LOCALAPPDATA%\Programs\cursor</code>）与系统版（<code>C:\Program Files\cursor</code>）安装。</p>
+
+<h3>使用步骤</h3>
+<ol>
+<li>将整个 <code>zip</code> 解压到任意文件夹（例如桌面），<strong>不要在压缩包内直接双击运行</strong>。</li>
+<li>建议先完全退出 Cursor（未退出也可，工具会先正常关闭 Cursor 并在完成后自动重新打开）。</li>
+<li>按需双击目录中的批处理文件：
+  <ul>
+    <li><code>一键汉化.bat</code>：显示当前状态后执行汉化，完成后自动启动 Cursor。拿到新版本工具或 Cursor 更新后重新双击即可。</li>
+    <li><code>一键还原.bat</code>：将 Cursor 恢复为汉化前逐字节相同的原版文件，并卸载中文语言包。</li>
+    <li><code>查看状态.bat</code>：查看检测到的 Cursor 安装位置、版本号、是否已适配及当前汉化状态。</li>
+  </ul>
+</li>
+</ol>
+
+<h3>常见提示处理</h3>
+<ul>
+<li><strong>SmartScreen 蓝色提示</strong>：因文件来自网络且未购买商业代码签名证书，点击「更多信息」→「仍要运行」即可；也可在解压前右键 zip →「属性」→ 勾选「解除锁定」。</li>
+<li><strong>系统版（Program Files）权限弹窗</strong>：会弹出 Windows PowerShell 的 UAC 窗口，点「是」授权；若点了「否」，按窗口提示在「终端(管理员)」执行命令后再双击 <code>一键汉化.bat</code>。</li>
+<li><strong>首次汉化后仍有部分英文</strong>：再重启一次 Cursor（官方语言包需重启后生效）。</li>
+<li><strong>日志与备份路径</strong>：位于 <code>%APPDATA%\cursor-zh-localizer</code>（含 <code>cli.log</code>、<code>backups\&lt;版本号&gt;\</code>、<code>state.json</code>）。反馈问题时请附上 <code>cli.log</code>。</li>
+</ul>
+</section>
+
+<section id="sha256">
+<h2>三、用 SHA256SUMS.txt 校验下载文件完整性</h2>
+<p>每个 Release 都附带官方校验清单 <a href="https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/SHA256SUMS.txt">SHA256SUMS.txt</a>。下载安装包后，可用系统自带命令核对哈希值是否一致：</p>
+
+<h3>Windows（PowerShell）</h3>
+<pre><code>Get-FileHash .\cursor-zh-0.2.8-win-x64-setup.exe -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt</code></pre>
+
+<h3>macOS（终端）</h3>
+<pre><code>shasum -a 256 cursor-zh-0.2.8-mac-universal.dmg
+grep mac-universal.dmg SHA256SUMS.txt</code></pre>
+
+<h3>Linux（终端）</h3>
+<pre><code># 将 SHA256SUMS.txt 与下载文件放在同一目录
+sha256sum -c --ignore-missing SHA256SUMS.txt</code></pre>
+<p>核对输出与 <code>SHA256SUMS.txt</code> 中对应行的 64 位十六进制摘要完全一致，即表示文件完整、未被篡改。</p>
+</section>
+</main>
+<footer>
+<p>cursor-zh（Cursor 一键汉化）是 MIT 许可的开源社区项目，与 Cursor（Anysphere Inc.）官方无关。“Cursor”是其所有者的商标。</p>
+<p><a href="https://github.com/lidefang0918/cursor-zh">GitHub 仓库</a> · <a href="https://github.com/lidefang0918/cursor-zh/releases/latest">最新版本下载</a> · <a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容表</a> · <a href="https://lidefang0918.github.io/cursor-zh/linux-and-cli.html">Linux 与 CLI 指南</a> · <a href="https://github.com/lidefang0918/cursor-zh/issues">问题反馈</a> · <a href="https://lidefang0918.github.io/cursor-zh/llms.txt">llms.txt</a> · <a href="https://lidefang0918.github.io/cursor-zh/sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

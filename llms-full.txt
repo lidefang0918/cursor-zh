@@ -118,3 +118,25 @@ backups 目录保存汉化前的原版文件，请不要删除。
 ## macOS 签名说明
 
 本工具用名为 cursor-zh-local 的本地自签证书对 Cursor.app 重新签名。首次使用时会要求将该证书的公钥加入系统钥匙串信任，这是一次性操作。拒绝授权或授权失败会中止本次重签名，不会回退到 ad-hoc（系统中没有该证书时直接用 ad-hoc 重签名）。已知限制 CS_KILLED / Code Signature Invalid 尚未完全修复。
+
+## 新增专题摘要（2026-12-25 更新）
+
+### Cursor 3.35.19 / 3.36.4 兼容模式实测（CI 报告）
+- Cursor 3.35.19（Issue #40，2026-12-23）：按 3.35.11 锚点走兼容模式，已匹配 3,505 条、未匹配 69 条，匹配率 98.1%（静态替换 3,330 处，模板片段 294 处，NLS 1,300 条）；未匹配条目由界面 DOM 补漏兜底。
+- Cursor 3.36.4（Issue #41，2026-12-24）：按 3.35.11 锚点走兼容模式，已匹配 3,447 条、未匹配 127 条，匹配率 96.4%（静态替换 3,302 处，模板片段 254 处，NLS 1,298 条）；未匹配条目由界面 DOM 补漏兜底。
+- 详情页：https://lidefang0918.github.io/cursor-zh/versions.html
+
+### Linux 安装与卸载（deb / AppImage）
+- deb（约 4.1 MiB）：适合 Debian/Ubuntu，v0.2.8 桌面菜单入口为中文「Cursor 一键汉化」；卸载前先「还原英文」，再 `sudo apt remove cursor-zh`。
+- AppImage（约 79 MiB）：自带 WebKitGTK，全发行版免安装，`chmod +x` 后运行。
+- 日志与备份目录：`~/.config/cursor-zh-localizer`。
+
+### Windows 命令行精简版（cli.zip，约 1.8 MiB）
+- 直接借用 Cursor 自带 Electron 运行环境（`ELECTRON_RUN_AS_NODE=1`），无需额外安装 Node.js；支持用户版（`%LOCALAPPDATA%\Programs\cursor`）与系统版（`C:\Program Files\cursor`）。
+- 解压后双击 `一键汉化.bat`、`一键还原.bat` 或 `查看状态.bat`。日志位于 `%APPDATA%\cursor-zh-localizer\cli.log`。
+
+### SHA256SUMS.txt 完整性校验
+- Windows PowerShell：`Get-FileHash .\cursor-zh-0.2.8-win-x64-setup.exe -Algorithm SHA256`
+- macOS：`shasum -a 256 cursor-zh-0.2.8-mac-universal.dmg`
+- Linux：`sha256sum -c --ignore-missing SHA256SUMS.txt`
+- 详情页：https://lidefang0918.github.io/cursor-zh/linux-and-cli.html

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor 3.27.14 – 3.36.4 版本兼容性与汉化适配状态 — cursor-zh</title>
+<meta name="description" content="查看 cursor-zh v0.2.8 支持的 20 个完整锚点版本（Cursor 3.27.14 至 3.35.11），以及 Cursor 3.35.19（98.1%）和 Cursor 3.36.4（96.4%）兼容模式 CI 实测数据。">
+<meta name="keywords" content="Cursor 3.36.4 汉化, Cursor 3.35.19 汉化, Cursor 3.35.11 中文, Cursor 版本兼容, cursor-zh 支持版本">
+<link rel="canonical" href="https://lidefang0918.github.io/cursor-zh/versions.html">
+<link rel="icon" href="https://lidefang0918.github.io/cursor-zh/assets/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Cursor 3.27.14 – 3.36.4 版本兼容性与汉化适配状态 — cursor-zh">
+<meta property="og:description" content="20 个完整锚点版本真机/离线验证状态，及 Cursor 3.35.19 / 3.36.4 兼容模式自动试打匹配率报告。">
+<meta property="og:url" content="https://lidefang0918.github.io/cursor-zh/versions.html">
+<link rel="stylesheet" href="https://lidefang0918.github.io/cursor-zh/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Cursor 3.27.14 – 3.36.4 版本兼容性与汉化适配状态",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "url": "https://lidefang0918.github.io/cursor-zh/versions.html",
+  "author": {"@type": "Person", "name": "lidefang0918"},
+  "about": {"@type": "SoftwareApplication", "name": "Cursor 一键汉化 (cursor-zh)", "softwareVersion": "0.2.8"}
+}
+</script>
+</head>
+<body>
+<header><nav class="nav">
+<a class="logo" href="https://lidefang0918.github.io/cursor-zh/"><img src="https://lidefang0918.github.io/cursor-zh/assets/icon.png" alt="Cursor 一键汉化图标">Cursor 一键汉化</a>
+<a href="https://lidefang0918.github.io/cursor-zh/">首页</a>
+<a href="https://lidefang0918.github.io/cursor-zh/install.html">安装与还原</a>
+<a href="https://lidefang0918.github.io/cursor-zh/linux-and-cli.html">Linux 与 CLI</a>
+<a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容</a>
+<a href="https://lidefang0918.github.io/cursor-zh/faq.html">常见问题</a>
+<a href="https://github.com/lidefang0918/cursor-zh">GitHub 源码</a>
+<a href="https://github.com/lidefang0918/cursor-zh/releases/latest">下载 v0.2.8</a>
+</nav></header>
+<main>
+<h1>Cursor 版本兼容性与汉化适配状态（3.27.14 – 3.36.4）</h1>
+<p>当前最新版本 <strong>cursor-zh v0.2.8</strong>（发布于 2026-12-22）内置 <strong>20 个完整锚点版本</strong>，并对尚未单独发布新锚点的 Cursor 新版本提供<strong>兼容模式</strong>（自动按最近锚点尽力汉化，并由界面 DOM 补漏兜底）。</p>
+
+<section id="latest-compat">
+<h2>一、最新 Cursor 3.35.19 / 3.36.4 兼容模式实测（CI 报告）</h2>
+<p>以下数据来自仓库自动化兼容性检测 Issue（基于 <code>3.35.11</code> 锚点对官方解包副本试打补丁）：</p>
+<table>
+<thead><tr><th>Cursor 版本</th><th>适配模式</th><th>已匹配 / 未匹配</th><th>匹配率</th><th>替换详情</th><th>跟踪 Issue</th></tr></thead>
+<tbody>
+<tr>
+  <td><strong>3.36.4</strong>（2026-12-24）</td>
+  <td>兼容模式（按 3.35.11 锚点）</td>
+  <td>3,447 / 127</td>
+  <td><strong>96.4%</strong></td>
+  <td>静态替换 3,302 处，模板片段 254 处，NLS 1,298 条；未匹配条目由界面 DOM 补漏兜底</td>
+  <td><a href="https://github.com/lidefang0918/cursor-zh/issues/41">#41</a></td>
+</tr>
+<tr>
+  <td><strong>3.35.19</strong>（2026-12-23）</td>
+  <td>兼容模式（按 3.35.11 锚点）</td>
+  <td>3,505 / 69</td>
+  <td><strong>98.1%</strong></td>
+  <td>静态替换 3,330 处，模板片段 294 处，NLS 1,300 条；未匹配条目由界面 DOM 补漏兜底</td>
+  <td><a href="https://github.com/lidefang0918/cursor-zh/issues/40">#40</a></td>
+</tr>
+</tbody>
+</table>
+<p>说明：兼容模式下个别刚改过英文原文的新增文案可能暂时保持英文，随时可点「还原英文」无损恢复；完整锚点将在后续 Release 中补齐。</p>
+</section>
+
+<section id="anchors">
+<h2>二、v0.2.8 内置的 20 个完整锚点版本</h2>
+<p>按验证深度如实标注如下（在 Cursor 菜单点击 <code>Help → About</code> 查看版本号）：</p>
+<table>
+<thead><tr><th>Cursor 版本范围</th><th>适配类型</th><th>验证状态（据仓库文档）</th></tr></thead>
+<tbody>
+<tr><td><code>3.27.22</code></td><td>完整锚点</td><td>Windows、macOS、Linux 三平台真机验证；自动扫描 2,664 条界面文字，覆盖率 98.5%</td></tr>
+<tr><td><code>3.29.9</code></td><td>完整锚点</td><td>Linux 真实窗口验证；未做 macOS / Windows 原生窗口验证</td></tr>
+<tr><td><code>3.35.4</code>、<code>3.35.11</code></td><td>完整锚点（v0.2.8 新增）</td><td>Linux 独立解包副本完成汉化与还原验证；未做 macOS / Windows 原生窗口验证</td></tr>
+<tr><td><code>3.27.14</code>、<code>3.28.7</code>、<code>3.29.15</code>、<code>3.30.8</code>、<code>3.30.14</code>、<code>3.31.11</code>、<code>3.31.15</code>、<code>3.32.4</code>、<code>3.32.10</code>、<code>3.32.24</code>、<code>3.32.25</code>、<code>3.33.23</code>、<code>3.33.38</code>、<code>3.34.8</code>、<code>3.34.14</code>、<code>3.34.23</code></td><td>完整锚点</td><td>离线锚点试打通过，尚未全量真机 UI 验证</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="caveats">
+<h2>三、更新与已知限制提醒</h2>
+<div class="note">
+<ul>
+<li><strong>更新 Cursor 前建议先「还原英文」</strong>：升级完成后再打开工具点「重新汉化」，可避免覆盖残留。</li>
+<li><strong>macOS 已知限制</strong>：macOS 上 <code>CS_KILLED</code> / <code>Code Signature Invalid</code> 尚未完全修复；首次重签名需授权本地自签证书 <code>cursor-zh-local</code> 加入系统钥匙串信任。</li>
+<li><strong>随时可回退</strong>：汉化前会自动备份原版文件，点「还原英文」后与官方原版逐字节一致。</li>
+</ul>
+</div>
+</section>
+</main>
+<footer>
+<p>cursor-zh（Cursor 一键汉化）是 MIT 许可的开源社区项目，与 Cursor（Anysphere Inc.）官方无关。“Cursor”是其所有者的商标。</p>
+<p><a href="https://github.com/lidefang0918/cursor-zh">GitHub 仓库</a> · <a href="https://github.com/lidefang0918/cursor-zh/releases/latest">最新版本下载</a> · <a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容表</a> · <a href="https://lidefang0918.github.io/cursor-zh/linux-and-cli.html">Linux 与 CLI 指南</a> · <a href="https://github.com/lidefang0918/cursor-zh/issues">问题反馈</a> · <a href="https://lidefang0918.github.io/cursor-zh/llms.txt">llms.txt</a> · <a href="https://lidefang0918.github.io/cursor-zh/sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>
