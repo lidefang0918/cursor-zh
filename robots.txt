@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lidefang0918.github.io/cursor-zh/sitemap.xml

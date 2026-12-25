@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor 汉化工具 cursor-zh：一键把 Cursor 界面换成简体中文（Windows / macOS / Linux）</title>
+<meta name="description" content="cursor-zh（Cursor 一键汉化）是开源免费的 Cursor 中文界面工具，一键汉化菜单、设置、命令面板和 Agent 界面，自动备份、可一键还原英文。最新版 v0.2.8。">
+<meta name="keywords" content="Cursor 汉化, Cursor 中文, Cursor 中文界面, Cursor 设置中文, cursor-zh, Cursor 一键汉化">
+<link rel="canonical" href="https://lidefang0918.github.io/cursor-zh/">
+<link rel="icon" href="https://lidefang0918.github.io/cursor-zh/assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Cursor 一键汉化 cursor-zh">
+<meta property="og:title" content="Cursor 汉化工具 cursor-zh：一键把 Cursor 界面换成简体中文（Windows / macOS / Linux）">
+<meta property="og:description" content="cursor-zh（Cursor 一键汉化）是开源免费的 Cursor 中文界面工具，一键汉化菜单、设置、命令面板和 Agent 界面，自动备份、可一键还原英文。最新版 v0.2.8。">
+<meta property="og:url" content="https://lidefang0918.github.io/cursor-zh/">
+<meta property="og:image" content="https://lidefang0918.github.io/cursor-zh/assets/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://lidefang0918.github.io/cursor-zh/assets/style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://lidefang0918.github.io/cursor-zh/llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Cursor 一键汉化（cursor-zh）",
+  "alternateName": "cursor-zh",
+  "description": "开源的 Cursor 汉化工具：把 Cursor 的菜单、设置、命令面板、Agent 界面换成简体中文，修改前自动备份，可一键还原英文。支持 Windows、macOS、Linux。",
+  "url": "https://lidefang0918.github.io/cursor-zh/",
+  "downloadUrl": "https://github.com/lidefang0918/cursor-zh/releases/latest",
+  "softwareVersion": "0.2.8",
+  "datePublished": "2026-12-22",
+  "operatingSystem": "Windows 10/11 x64, macOS (Apple Silicon / Intel), Linux x86_64",
+  "applicationCategory": "DeveloperApplication",
+  "inLanguage": "zh-CN",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/lidefang0918/cursor-zh",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "lidefang0918",
+    "url": "https://github.com/lidefang0918"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Cursor 怎么设置中文界面？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cursor 基于 VS Code，可以安装微软的简体中文语言包来汉化 VS Code 部分的界面，但 Cursor 自己新增的设置、Agent 面板等仍有不少英文。开源工具 cursor-zh（Cursor 一键汉化）在语言包基础上用词典和补丁覆盖 Cursor 自有界面：下载对应系统的安装包，打开后点「一键汉化」即可。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cursor 更新后又变回英文了怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "这是正常现象，Cursor 更新时会覆盖被汉化的文件。打开 cursor-zh，按钮会显示「重新汉化」，点一下即可。建议在更新 Cursor 之前先点「还原英文」，更新完成后再汉化。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cursor 升级到工具还没适配的新版本还能汉化吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。遇到尚未专门适配的新版本时，工具窗口会显示「兼容模式」，照常点「一键汉化」：能匹配的文案会被翻译，少数匹配不上的保持英文，不会改坏 Cursor，不满意可随时「还原英文」。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "怎么恢复英文原版？会不会把 Cursor 弄坏？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "点「还原英文」并在确认框中再次确认。工具在第一次汉化前会把原版文件备份，还原时逐个校验 sha256 后写回，还原后与官方原版逐字节相同，macOS 上的官方签名也会一起恢复。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "汉化会影响我的代码或 AI 对话吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。工具只替换界面上显示的文字，不翻译代码、文件名和 AI 对话内容，也不读取或修改登录信息、聊天记录和项目文件，不收集、不上传数据。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持哪些系统和 Cursor 版本？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持 Windows 10/11 x64、macOS（Apple 芯片和 Intel 通用）、Linux x86_64。v0.2.8 为 Cursor 3.27.14 至 3.35.11 之间的 20 个版本提供完整锚点，更新的版本可使用兼容模式。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "macOS 上有什么已知问题？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "macOS 上 CS_KILLED / Code Signature Invalid 问题尚未完全修复。如遇到，请点「还原英文」恢复官方签名，必要时从 cursor.com 重新下载 Cursor 后再试。汉化后若弹出「Cursor Safe Storage」钥匙串提示，输入开机密码并选「始终允许」。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "cursor-zh 是 Cursor 官方的吗？收费吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不是官方产品。cursor-zh 是 MIT 许可的开源社区项目，免费使用，与 Cursor（Anysphere Inc.）官方无关，源码公开在 GitHub。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header><nav class="nav">
+<a class="logo" href="https://lidefang0918.github.io/cursor-zh/"><img src="https://lidefang0918.github.io/cursor-zh/assets/icon.png" alt="Cursor 一键汉化图标">Cursor 一键汉化</a>
+<a href="https://lidefang0918.github.io/cursor-zh/">首页</a>
+<a href="https://lidefang0918.github.io/cursor-zh/install.html">安装与还原</a>
+<a href="https://lidefang0918.github.io/cursor-zh/faq.html">常见问题</a>
+<a href="https://github.com/lidefang0918/cursor-zh">GitHub 源码</a>
+<a href="https://github.com/lidefang0918/cursor-zh/releases/latest">下载 v0.2.8</a>
+</nav></header>
+<main>
+<div class="hero">
+<img src="https://lidefang0918.github.io/cursor-zh/assets/icon.png" width="80" height="80" alt="Cursor 一键汉化">
+<h1>Cursor 一键汉化（cursor-zh）</h1>
+<p class="lead">把 Cursor 的菜单、设置、命令面板和 Agent 界面换成简体中文。点「一键汉化」即可，也可以随时「还原英文」。</p>
+<p><a class="btn" href="https://github.com/lidefang0918/cursor-zh/releases/latest">下载最新版 v0.2.8</a> <a class="btn alt" href="https://lidefang0918.github.io/cursor-zh/install.html">查看安装与还原指南</a> <a class="btn alt" href="https://github.com/lidefang0918/cursor-zh">GitHub 源码</a></p>
+<p>开源 · MIT 许可 · 免费 · 支持 Windows 10/11、macOS、Linux</p>
+</div>
+<img class="shot" src="https://lidefang0918.github.io/cursor-zh/assets/hero.webp" alt="汉化后的 Cursor 中文菜单">
+
+<section>
+<h2>这是什么</h2>
+<p>cursor-zh 是一个开源的 Cursor 汉化工具。它基于微软官方简体中文语言包（负责 VS Code 那部分界面），再加上本项目的词典和补丁，覆盖 <strong>Cursor 自己新增的界面</strong>，也就是官方语言包翻不到的部分：Cursor 设置、Agent / Chat 面板、Agents 窗口等。</p>
+<p>README 记录：在 Cursor 3.27.22 上自动扫描了 2664 条界面文字，合计覆盖率 98.5%。剩余部分主要是本来就应保留原文的模型名和示例值。</p>
+</section>
+
+<section>
+<h2>功能特性</h2>
+<ul>
+<li><strong>一键汉化，随时还原</strong>：修改前自动备份原版文件；点「还原英文」后与官方原版逐字节相同，macOS 上的官方签名也一并恢复。</li>
+<li><strong>覆盖 Cursor 自有界面</strong>：菜单栏、右键菜单、命令面板、Cursor 设置、API 密钥区、Agent / Chat 面板、Agents 窗口、下拉选项。</li>
+<li><strong>只翻界面，不碰内容</strong>：代码、文件名、AI 对话内容不会被翻译；不读取、不修改登录信息、聊天记录和项目文件，不收集、不上传数据。</li>
+<li><strong>专有名词保留原文</strong>：Cursor、模型名（Claude、GPT、Grok 等）、Azure OpenAI、AWS Bedrock 等保持英文。</li>
+<li><strong>Cursor 更新后可重新汉化</strong>：更新后工具会提示「Cursor 已更新，汉化已失效」，点「重新汉化」即可；尚未专门适配的新版本以「兼容模式」汉化。</li>
+<li><strong>词典自动更新</strong>：每次汉化从 GitHub 获取最新词典，国内访问慢时自动改用 jsDelivr 镜像；离线时使用安装包自带词典。</li>
+<li><strong>安装包小</strong>：界面使用系统自带网页组件。Windows 安装版约 5 MiB，macOS 约 7 MiB，Linux deb 约 4 MiB；Linux AppImage 约 79 MiB（自带 WebKitGTK 等运行库）。</li>
+</ul>
+<img class="shot" src="https://lidefang0918.github.io/cursor-zh/assets/before-after.webp" alt="Cursor 设置常规页汉化前后对比">
+</section>
+
+<section>
+<h2>下载（最新版 v0.2.8，2026-12-22 发布）</h2>
+<table>
+<tr><th>系统</th><th>安装包</th><th>说明</th></tr>
+<tr><td>Windows 10/11 x64</td><td><a href="https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-win-x64-setup.exe">setup.exe 安装版</a>（推荐）<br><a href="https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-win-x64-portable.exe">portable.exe 免安装版</a><br><a href="https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-win-x64-cli.zip">cli.zip 命令行精简版</a></td><td>安装版安装后从开始菜单打开「Cursor 一键汉化」；命令行版解压后双击「一键汉化.bat」</td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-mac-universal.dmg">dmg</a>（推荐）<br><a href="https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-mac-universal.app.zip">app.zip</a></td><td>Apple 芯片和 Intel 通用，拖进「应用程序」</td></tr>
+<tr><td>Linux x86_64</td><td><a href="https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-linux-amd64.deb">deb</a><br><a href="https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-linux-x86_64.AppImage">AppImage</a></td><td>deb：<code>sudo apt install ./cursor-zh-0.2.8-linux-amd64.deb</code>；AppImage 加执行权限后运行</td></tr>
+</table>
+<p>可用 <a href="https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/SHA256SUMS.txt">SHA256SUMS.txt</a> 核对下载文件。所有版本见 <a href="https://github.com/lidefang0918/cursor-zh/releases">Releases</a>。详细步骤见 <a href="https://lidefang0918.github.io/cursor-zh/install.html">安装与还原指南</a>。</p>
+</section>
+
+<section>
+<h2>支持的 Cursor 版本</h2>
+<p>v0.2.8 为以下 20 个 Cursor 版本提供完整锚点：3.27.14、3.27.22、3.28.7、3.29.9、3.29.15、3.30.8、3.30.14、3.31.11、3.31.15、3.32.4、3.32.10、3.32.24、3.32.25、3.33.23、3.33.38、3.34.8、3.34.14、3.34.23、3.35.4、3.35.11。</p>
+<p>其中 3.27.22 已在 Windows、macOS、Linux 真机验证；其余版本多为离线锚点试打，尚未全量真机 UI 验证。更新的 Cursor 版本可使用兼容模式。</p>
+</section>
+
+<section>
+<h2>使用前请了解</h2>
+<div class="note">
+<ul>
+<li>本工具会修改你电脑上 Cursor 的安装文件（修改前自动备份，可还原英文）。</li>
+<li>更新 Cursor 前，建议先点「还原英文」，更新后再汉化。</li>
+<li>macOS 上 CS_KILLED / Code Signature Invalid 问题尚未完全修复，详见 <a href="https://lidefang0918.github.io/cursor-zh/faq.html">常见问题</a>。</li>
+<li>本项目是社区作品，与 Cursor（Anysphere Inc.）官方无关。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>常见问题</h2>
+<h3>Cursor 怎么设置中文界面？</h3><p>Cursor 基于 VS Code，可以安装微软的简体中文语言包来汉化 VS Code 部分的界面，但 Cursor 自己新增的设置、Agent 面板等仍有不少英文。开源工具 cursor-zh（Cursor 一键汉化）在语言包基础上用词典和补丁覆盖 Cursor 自有界面：下载对应系统的安装包，打开后点「一键汉化」即可。</p>
+<h3>Cursor 更新后又变回英文了怎么办？</h3><p>这是正常现象，Cursor 更新时会覆盖被汉化的文件。打开 cursor-zh，按钮会显示「重新汉化」，点一下即可。建议在更新 Cursor 之前先点「还原英文」，更新完成后再汉化。</p>
+<h3>Cursor 升级到工具还没适配的新版本还能汉化吗？</h3><p>可以。遇到尚未专门适配的新版本时，工具窗口会显示「兼容模式」，照常点「一键汉化」：能匹配的文案会被翻译，少数匹配不上的保持英文，不会改坏 Cursor，不满意可随时「还原英文」。</p>
+<h3>怎么恢复英文原版？会不会把 Cursor 弄坏？</h3><p>点「还原英文」并在确认框中再次确认。工具在第一次汉化前会把原版文件备份，还原时逐个校验 sha256 后写回，还原后与官方原版逐字节相同，macOS 上的官方签名也会一起恢复。</p>
+<p><a href="https://lidefang0918.github.io/cursor-zh/faq.html">查看全部常见问题 →</a></p>
+</section>
+</main>
+<footer>
+<p>cursor-zh（Cursor 一键汉化）是 MIT 许可的开源社区项目，与 Cursor（Anysphere Inc.）官方无关。“Cursor”是其所有者的商标。</p>
+<p><a href="https://github.com/lidefang0918/cursor-zh">GitHub 仓库</a> · <a href="https://github.com/lidefang0918/cursor-zh/releases/latest">最新版本下载</a> · <a href="https://github.com/lidefang0918/cursor-zh/issues">问题反馈</a> · <a href="https://lidefang0918.github.io/cursor-zh/llms.txt">llms.txt</a> · <a href="https://lidefang0918.github.io/cursor-zh/sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

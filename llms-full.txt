@@ -1,0 +1,120 @@
+# Cursor 一键汉化（cursor-zh）
+
+> cursor-zh 是一个 MIT 许可的开源 Cursor 汉化工具，把 Cursor 的菜单、设置、命令面板和 Agent 界面换成简体中文，修改前自动备份，可一键还原英文。支持 Windows 10/11 x64、macOS（Apple 芯片和 Intel 通用）、Linux x86_64。最新版 v0.2.8（2026-12-22）。社区项目，与 Cursor（Anysphere Inc.）官方无关。
+
+## 关键信息
+
+- 源码仓库: https://github.com/lidefang0918/cursor-zh
+- 最新版本下载: https://github.com/lidefang0918/cursor-zh/releases/latest
+- 官方文档站: https://lidefang0918.github.io/cursor-zh/
+- 许可证: MIT
+- 当前版本: v0.2.8
+- 完整锚点支持的 Cursor 版本: 3.27.14 – 3.35.11 之间的 20 个版本；更新版本使用「兼容模式」
+
+## 安装包（v0.2.8）
+
+- Windows 安装版: https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-win-x64-setup.exe
+- Windows 免安装版: https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-win-x64-portable.exe
+- Windows 命令行精简版: https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-win-x64-cli.zip
+- macOS dmg: https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-mac-universal.dmg
+- macOS app.zip: https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-mac-universal.app.zip
+- Linux deb: https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-linux-amd64.deb
+- Linux AppImage: https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/cursor-zh-0.2.8-linux-x86_64.AppImage
+- 校验文件: https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/SHA256SUMS.txt
+
+## 文档
+
+- [首页：介绍与下载](https://lidefang0918.github.io/cursor-zh/): 功能特性、下载表、支持版本
+- [安装与还原指南](https://lidefang0918.github.io/cursor-zh/install.html): 各平台安装、首次打开提示、汉化、还原、卸载
+- [常见问题 FAQ](https://lidefang0918.github.io/cursor-zh/faq.html): 更新后失效、兼容模式、还原、macOS 限制
+- [README](https://github.com/lidefang0918/cursor-zh/blob/main/README.md): 仓库完整说明
+- [CHANGELOG](https://github.com/lidefang0918/cursor-zh/blob/main/CHANGELOG.md): 版本变更记录
+- [开发者文档](https://github.com/lidefang0918/cursor-zh/blob/main/docs/DEVELOPMENT.md): 构建、架构、测试、新版本适配
+- [问题反馈](https://github.com/lidefang0918/cursor-zh/issues)
+
+## 已知限制
+
+- macOS 上 CS_KILLED / Code Signature Invalid 尚未完全修复。
+- 更新 Cursor 前建议先点「还原英文」，更新后再汉化。
+- 工具未做代码签名，首次打开时 macOS / Windows 会有系统安全提示。
+
+## 功能说明（摘自 README）
+
+- 一键汉化，随时还原：修改前自动备份原版文件。点「还原英文」后与原版逐字节相同，macOS 上的官方签名也一并恢复。
+- 基于微软官方简体中文语言包（VS Code 的那部分界面），加上本项目的词典和补丁，覆盖 Cursor 自己新增的界面。README 记录在 Cursor 3.27.22 上自动扫描 2664 条界面文字，合计覆盖 98.5%。
+- 覆盖区域：菜单栏、右键菜单、命令面板、Cursor 设置、API 密钥区、Agent / Chat 面板、Agents 窗口、下拉选项和展开区。
+- 只翻界面，不碰内容：代码、文件名、AI 对话内容不会被翻译。工具不读取、不修改登录信息、聊天记录和项目文件，也不收集、不上传任何数据。
+- 品牌名和专有名词保留原文：Cursor、模型名（Claude、GPT、Grok 等）、Azure OpenAI、AWS Bedrock 等。
+- Cursor 自动更新后，工具会显示「Cursor 已更新，汉化已失效」，点「重新汉化」即可。尚未专门适配的新版本显示「兼容模式」，仍可汉化，个别新文案暂时保持英文。
+- 词典自动更新：每次汉化从 GitHub 取最新词典，国内访问慢时自动改用 jsDelivr 镜像；没网时用安装包自带词典。
+
+## 使用步骤
+
+1. 打开「Cursor 一键汉化」。首屏显示 Cursor 版本、汉化状态和是否已适配。
+2. 点「一键汉化」。如果 Cursor 正开着，会先确认再以正常方式退出。macOS 上真正写入前还会说明系统钥匙串信任和已知的签名限制；拒绝授权将中止本次操作。
+3. 看到「已是中文界面」后，打开（或重启）Cursor。
+
+想换回英文：点「还原英文」，在确认框里再点一次「还原英文」。
+
+## 首次打开的安全提示
+
+- macOS：提示「无法验证开发者」时，右键点击「Cursor 一键汉化」→ 打开 → 打开。macOS 15 及以上：先双击一次，再到「系统设置 → 隐私与安全性」点「仍要打开」。或执行：xattr -dr com.apple.quarantine "/Applications/Cursor 一键汉化.app"
+- Windows：弹出 SmartScreen 时，点「更多信息 → 仍要运行」。
+
+## 支持的 Cursor 版本
+
+3.27.14、3.27.22、3.28.7、3.29.9、3.29.15、3.30.8、3.30.14、3.31.11、3.31.15、3.32.4、3.32.10、3.32.24、3.32.25、3.33.23、3.33.38、3.34.8、3.34.14、3.34.23、3.35.4、3.35.11。
+
+- 3.27.22 已在 Windows、macOS、Linux 真机上验证。
+- 3.29.9 在 Linux 真实窗口完成汉化与还原，未做 macOS / Windows 原生窗口验证。
+- 其余版本已完成离线锚点试打，尚未全量真机 UI 验证。
+
+## 常见问题
+
+### Cursor 怎么设置中文界面？
+
+Cursor 基于 VS Code，可以安装微软的简体中文语言包来汉化 VS Code 部分的界面，但 Cursor 自己新增的设置、Agent 面板等仍有不少英文。开源工具 cursor-zh（Cursor 一键汉化）在语言包基础上用词典和补丁覆盖 Cursor 自有界面：下载对应系统的安装包，打开后点「一键汉化」即可。
+
+### Cursor 更新后又变回英文了怎么办？
+
+这是正常现象，Cursor 更新时会覆盖被汉化的文件。打开 cursor-zh，按钮会显示「重新汉化」，点一下即可。建议在更新 Cursor 之前先点「还原英文」，更新完成后再汉化。
+
+### Cursor 升级到工具还没适配的新版本还能汉化吗？
+
+可以。遇到尚未专门适配的新版本时，工具窗口会显示「兼容模式」，照常点「一键汉化」：能匹配的文案会被翻译，少数匹配不上的保持英文，不会改坏 Cursor，不满意可随时「还原英文」。
+
+### 怎么恢复英文原版？会不会把 Cursor 弄坏？
+
+点「还原英文」并在确认框中再次确认。工具在第一次汉化前会把原版文件备份，还原时逐个校验 sha256 后写回，还原后与官方原版逐字节相同，macOS 上的官方签名也会一起恢复。
+
+### 汉化会影响我的代码或 AI 对话吗？
+
+不会。工具只替换界面上显示的文字，不翻译代码、文件名和 AI 对话内容，也不读取或修改登录信息、聊天记录和项目文件，不收集、不上传数据。
+
+### 支持哪些系统和 Cursor 版本？
+
+支持 Windows 10/11 x64、macOS（Apple 芯片和 Intel 通用）、Linux x86_64。v0.2.8 为 Cursor 3.27.14 至 3.35.11 之间的 20 个版本提供完整锚点，更新的版本可使用兼容模式。
+
+### macOS 上有什么已知问题？
+
+macOS 上 CS_KILLED / Code Signature Invalid 问题尚未完全修复。如遇到，请点「还原英文」恢复官方签名，必要时从 cursor.com 重新下载 Cursor 后再试。汉化后若弹出「Cursor Safe Storage」钥匙串提示，输入开机密码并选「始终允许」。
+
+### cursor-zh 是 Cursor 官方的吗？收费吗？
+
+不是官方产品。cursor-zh 是 MIT 许可的开源社区项目，免费使用，与 Cursor（Anysphere Inc.）官方无关，源码公开在 GitHub。
+
+## 日志与备份位置
+
+- Windows: %APPDATA%\cursor-zh-localizer
+- macOS: ~/Library/Application Support/cursor-zh-localizer
+- Linux: ~/.config/cursor-zh-localizer
+
+backups 目录保存汉化前的原版文件，请不要删除。
+
+## 卸载
+
+先在工具里点「还原英文」，再卸载本工具。只卸载工具不会还原 Cursor。
+
+## macOS 签名说明
+
+本工具用名为 cursor-zh-local 的本地自签证书对 Cursor.app 重新签名。首次使用时会要求将该证书的公钥加入系统钥匙串信任，这是一次性操作。拒绝授权或授权失败会中止本次重签名，不会回退到 ad-hoc（系统中没有该证书时直接用 ad-hoc 重签名）。已知限制 CS_KILLED / Code Signature Invalid 尚未完全修复。

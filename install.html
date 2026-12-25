@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor 汉化安装教程：Windows / macOS / Linux 安装 cursor-zh 与还原英文</title>
+<meta name="description" content="cursor-zh（Cursor 一键汉化）v0.2.8 安装与使用教程：Windows、macOS、Linux 下载安装、首次打开的安全提示、一键汉化步骤、还原英文与卸载方法。">
+<meta name="keywords" content="Cursor 汉化, Cursor 中文, Cursor 中文界面, Cursor 设置中文, cursor-zh, Cursor 一键汉化">
+<link rel="canonical" href="https://lidefang0918.github.io/cursor-zh/install.html">
+<link rel="icon" href="https://lidefang0918.github.io/cursor-zh/assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Cursor 一键汉化 cursor-zh">
+<meta property="og:title" content="Cursor 汉化安装教程：Windows / macOS / Linux 安装 cursor-zh 与还原英文">
+<meta property="og:description" content="cursor-zh（Cursor 一键汉化）v0.2.8 安装与使用教程：Windows、macOS、Linux 下载安装、首次打开的安全提示、一键汉化步骤、还原英文与卸载方法。">
+<meta property="og:url" content="https://lidefang0918.github.io/cursor-zh/install.html">
+<meta property="og:image" content="https://lidefang0918.github.io/cursor-zh/assets/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://lidefang0918.github.io/cursor-zh/assets/style.css">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://lidefang0918.github.io/cursor-zh/llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "用 cursor-zh 把 Cursor 界面换成简体中文",
+  "inLanguage": "zh-CN",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "下载",
+      "text": "到 GitHub Releases 下载对应系统的 cursor-zh v0.2.8 安装包。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "打开工具",
+      "text": "打开「Cursor 一键汉化」，首屏显示 Cursor 版本、汉化状态和是否已适配。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "一键汉化",
+      "text": "点「一键汉化」。如果 Cursor 正开着，会先确认再以正常方式退出。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "重启 Cursor",
+      "text": "看到「已是中文界面」后，打开或重启 Cursor。"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header><nav class="nav">
+<a class="logo" href="https://lidefang0918.github.io/cursor-zh/"><img src="https://lidefang0918.github.io/cursor-zh/assets/icon.png" alt="Cursor 一键汉化图标">Cursor 一键汉化</a>
+<a href="https://lidefang0918.github.io/cursor-zh/">首页</a>
+<a href="https://lidefang0918.github.io/cursor-zh/install.html">安装与还原</a>
+<a href="https://lidefang0918.github.io/cursor-zh/faq.html">常见问题</a>
+<a href="https://github.com/lidefang0918/cursor-zh">GitHub 源码</a>
+<a href="https://github.com/lidefang0918/cursor-zh/releases/latest">下载 v0.2.8</a>
+</nav></header>
+<main>
+<h1>安装与还原指南（v0.2.8）</h1>
+<section>
+<h2>1. 下载</h2>
+<p>前往 <a href="https://github.com/lidefang0918/cursor-zh/releases/latest">GitHub 最新 Release</a>，按系统选择文件：</p>
+<ul>
+<li><strong>Windows 10/11 x64</strong>：<code>cursor-zh-0.2.8-win-x64-setup.exe</code>（推荐）、<code>cursor-zh-0.2.8-win-x64-portable.exe</code>（免安装，双击即用）、<code>cursor-zh-0.2.8-win-x64-cli.zip</code>（命令行精简版，解压后双击「一键汉化.bat」）。</li>
+<li><strong>macOS</strong>：<code>cursor-zh-0.2.8-mac-universal.dmg</code>（推荐）或 <code>cursor-zh-0.2.8-mac-universal.app.zip</code>，Apple 芯片和 Intel 通用，拖进「应用程序」。</li>
+<li><strong>Linux x86_64</strong>：<code>cursor-zh-0.2.8-linux-amd64.deb</code>，执行 <code>sudo apt install ./cursor-zh-0.2.8-linux-amd64.deb</code>，之后在应用菜单打开或运行 <code>cursor-zh</code>；或 <code>cursor-zh-0.2.8-linux-x86_64.AppImage</code>，<code>chmod +x</code> 后运行。</li>
+</ul>
+<p>下载后可用 <a href="https://github.com/lidefang0918/cursor-zh/releases/download/v0.2.8/SHA256SUMS.txt">SHA256SUMS.txt</a> 核对文件完整性。</p>
+</section>
+
+<section>
+<h2>2. 首次打开的安全提示</h2>
+<p>本工具没有购买代码签名证书，系统第一次打开时会提醒，这是正常现象：</p>
+<ul>
+<li><strong>macOS</strong>：提示「无法验证开发者」时，在「应用程序」里右键点击「Cursor 一键汉化」→ 打开 → 打开。macOS 15 及以上：先双击一次，再到「系统设置 → 隐私与安全性」，在页面底部点「仍要打开」。也可以在终端执行：</li>
+</ul>
+<pre><code>xattr -dr com.apple.quarantine "/Applications/Cursor 一键汉化.app"</code></pre>
+<ul><li><strong>Windows</strong>：弹出「Windows 已保护你的电脑」（SmartScreen）时，点「更多信息 → 仍要运行」。</li></ul>
+</section>
+
+<section>
+<h2>3. 一键汉化</h2>
+<ol>
+<li>打开「Cursor 一键汉化」。首屏显示 Cursor 版本、汉化状态和是否已适配。</li>
+<li>点「一键汉化」。如果 Cursor 正开着，会先确认再以正常方式退出；完成后会按原来的方式重新打开。</li>
+<li>看到「已是中文界面」即可。主按钮会变成「还原英文」。然后打开（或重启）Cursor；个别地方仍是英文时，再重启一次 Cursor。</li>
+</ol>
+<img class="shot" src="https://lidefang0918.github.io/cursor-zh/assets/app-localized.webp" alt="汉化完成后显示已是中文界面（Linux 真实窗口）">
+</section>
+
+<section>
+<h2>4. 还原英文</h2>
+<p>点「还原英文」，在确认框里再点一次「还原英文」。工具在第一次汉化前把原版文件备份到 <code>backups/&lt;版本号&gt;</code>，还原时逐个校验 sha256 后写回。还原后与官方原版逐字节相同，macOS 上的官方签名也会一起恢复。</p>
+<img class="shot" src="https://lidefang0918.github.io/cursor-zh/assets/app-revert-confirm.webp" alt="还原为英文原版确认框">
+</section>
+
+<section>
+<h2>5. 管理员权限</h2>
+<p>只有「把文件写进安装目录」这一步可能需要权限，工具本身始终以普通用户运行。</p>
+<ul>
+<li>Windows 系统级安装（<code>C:\Program Files</code>）会弹出「用户账户控制」，点「是」。</li>
+<li>Linux 的 deb/rpm 安装会弹出系统授权窗口，输入登录密码。</li>
+<li>macOS 如果被「App 管理」拦截，到「系统设置 → 隐私与安全性 → App 管理」打开本工具的开关。</li>
+</ul>
+</section>
+
+<section>
+<h2>6. macOS 特别说明</h2>
+<ul>
+<li>请先把 Cursor 放在「应用程序」文件夹里。</li>
+<li>汉化前请先保存工作、备份重要文件。</li>
+<li>本工具用名为 <code>cursor-zh-local</code> 的本地自签证书对 Cursor.app 重新签名。首次使用时会弹出系统密码框，要求将该证书的公钥加入系统钥匙串信任，这是一次性操作。拒绝授权会中止本次操作，不会回退到 ad-hoc。</li>
+<li>汉化后首次启动可能弹出「Cursor Safe Storage」钥匙串提示，输入开机密码并选「始终允许」。</li>
+<li><strong>更新 Cursor 前先点「还原英文」</strong>，更新完再汉化，否则 Cursor 自带的更新可能失败。</li>
+<li>已知限制：CS_KILLED / Code Signature Invalid 尚未完全修复。如遇此情况，点「还原英文」恢复官方签名，从 cursor.com 重新下载 Cursor，再重试汉化。</li>
+</ul>
+</section>
+
+<section>
+<h2>7. 日志位置与卸载</h2>
+<table>
+<tr><th>系统</th><th>日志、备份和状态位置</th></tr>
+<tr><td>Windows</td><td><code>%APPDATA%\cursor-zh-localizer</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/cursor-zh-localizer</code></td></tr>
+<tr><td>Linux</td><td><code>~/.config/cursor-zh-localizer</code></td></tr>
+</table>
+<p><code>backups</code> 目录里是汉化前的原版文件，「还原英文」要靠它，请不要删除。</p>
+<p><strong>卸载</strong>：先在工具里点「还原英文」，再卸载本工具（Windows：设置 → 应用；macOS：把 App 拖进废纸篓；Linux：<code>sudo apt remove cursor-zh</code>）。只卸载工具不会还原 Cursor。</p>
+</section>
+</main>
+<footer>
+<p>cursor-zh（Cursor 一键汉化）是 MIT 许可的开源社区项目，与 Cursor（Anysphere Inc.）官方无关。“Cursor”是其所有者的商标。</p>
+<p><a href="https://github.com/lidefang0918/cursor-zh">GitHub 仓库</a> · <a href="https://github.com/lidefang0918/cursor-zh/releases/latest">最新版本下载</a> · <a href="https://github.com/lidefang0918/cursor-zh/issues">问题反馈</a> · <a href="https://lidefang0918.github.io/cursor-zh/llms.txt">llms.txt</a> · <a href="https://lidefang0918.github.io/cursor-zh/sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>
