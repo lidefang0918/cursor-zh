@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor 汉化排错指南：更新后变回英文、macOS CS_KILLED 与国内网络 404 — cursor-zh</title>
+<meta name="description" content="cursor-zh v0.2.8 常见故障排查与安全还原指南：Cursor 自动更新后汉化失效、macOS 未签名提示与 CS_KILLED 已知限制、Windows 权限与 SmartScreen、中国大陆 jsDelivr 镜像与语言包 404 排查，以及各平台日志路径。">
+<meta name="keywords" content="Cursor 更新后变回英文, Cursor 汉化失效, Cursor macOS CS_KILLED, Cursor 汉化闪退, cursor-zh 排错, Cursor 中文还原英文">
+<link rel="canonical" href="https://lidefang0918.github.io/cursor-zh/troubleshooting.html">
+<link rel="icon" href="https://lidefang0918.github.io/cursor-zh/assets/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Cursor 汉化排错指南：更新后变回英文、macOS CS_KILLED 与国内网络 404 — cursor-zh">
+<meta property="og:description" content="针对 Cursor 更新后汉化失效、macOS 签名限制、Windows 安全提示、中国大陆网络镜像及日志收集的完整排错手册。">
+<meta property="og:url" content="https://lidefang0918.github.io/cursor-zh/troubleshooting.html">
+<link rel="stylesheet" href="https://lidefang0918.github.io/cursor-zh/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Cursor 汉化排错指南：更新后变回英文、macOS CS_KILLED 与国内网络 404",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "url": "https://lidefang0918.github.io/cursor-zh/troubleshooting.html",
+  "author": {"@type": "Person", "name": "lidefang0918"},
+  "about": {"@type": "SoftwareApplication", "name": "Cursor 一键汉化 (cursor-zh)", "softwareVersion": "0.2.8"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Cursor 自动更新后界面变回英文怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cursor 升级会覆盖安装目录内的界面文件。重新打开 Cursor 一键汉化（cursor-zh），当工具显示「Cursor 已更新，汉化已失效」时，点击「重新汉化」即可。未专门适配的新版本（如 Cursor 3.35.19 / 3.36.4）会自动以兼容模式汉化，CI 实测匹配率分别为 98.1% 和 96.4%。建议在每次升级 Cursor 前先点「还原英文」。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "macOS 上运行汉化后出现闪退或 CS_KILLED / Code Signature Invalid 怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "这是当前公开记录的已知限制：macOS 上 CS_KILLED / Code Signature Invalid 尚未完全修复。若遇到异常，请打开 cursor-zh 点击「还原英文」，工具会用修改前自动保存的备份恢复与官方原版逐字节一致的文件及官方签名。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "中国大陆网络拉取词典很慢或提示失败怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "cursor-zh 每次汉化优先从 GitHub 获取最新词典，国内直连较慢时会自动回退到 jsDelivr 镜像；完全离线时则使用安装包内置的词典。国内开发者也可通过 Gitee 镜像仓库 https://gitee.com/somejava/cursor-zh 查看文档与源码。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header><nav class="nav">
+<a class="logo" href="https://lidefang0918.github.io/cursor-zh/"><img src="https://lidefang0918.github.io/cursor-zh/assets/icon.png" alt="Cursor 一键汉化图标">Cursor 一键汉化</a>
+<a href="https://lidefang0918.github.io/cursor-zh/">首页</a>
+<a href="https://lidefang0918.github.io/cursor-zh/install.html">安装与还原</a>
+<a href="https://lidefang0918.github.io/cursor-zh/linux-and-cli.html">Linux 与 CLI</a>
+<a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容</a>
+<a href="https://lidefang0918.github.io/cursor-zh/troubleshooting.html">排错指南</a>
+<a href="https://lidefang0918.github.io/cursor-zh/faq.html">常见问题</a>
+<a href="https://github.com/lidefang0918/cursor-zh">GitHub</a>
+</nav></header>
+<main>
+<h1>Cursor 汉化排错与安全还原指南（cursor-zh v0.2.8）</h1>
+<p class="lead">本页整理了 Windows、macOS、Linux 用户在使用 <strong>cursor-zh</strong> 汉化 Cursor 3.x 时最常遇到的 5 类问题与标准处理步骤，所有信息均对应仓库最新事实与公开 Issue，不夸大、不隐瞒已知限制。</p>
+
+<section>
+<h2>1. Cursor 自动更新后汉化失效、界面变回英文</h2>
+<p><strong>原因：</strong>Cursor 每次版本更新都会重写安装目录内的前端资源文件，原有汉化补丁会被覆盖。</p>
+<ul>
+<li><strong>处理方法：</strong>打开「Cursor 一键汉化」，看到提示「Cursor 已更新，汉化已失效」后点击「重新汉化」，等待显示「已是中文界面」再重启 Cursor。</li>
+<li><strong>刚发布的新版 Cursor 能否立刻用？</strong>能。v0.2.8 已内置 Cursor 3.27.14 – 3.35.11 共 20 个版本的完整锚点；对于更新的版本（例如 <code>3.35.19</code>、<code>3.36.4</code>），工具会自动进入<strong>兼容模式</strong>并叠加界面 DOM 补漏。根据公开 CI 兼容性报告，3.35.19 匹配率 <strong>98.1%</strong>（Issue #40），3.36.4 匹配率 <strong>96.4%</strong>（Issue #41）。</li>
+<li><strong>推荐习惯：</strong>在手动点击更新 Cursor 之前，先在 cursor-zh 中点一次「还原英文」，等 Cursor 更新完成后再点「一键汉化」，可避免增量更新校验异常。</li>
+</ul>
+</section>
+
+<section>
+<h2>2. macOS 未签名提示与 CS_KILLED / Code Signature Invalid</h2>
+<ul>
+<li><strong>首次打开 cursor-zh 提示“无法验证开发者”或“已损坏”：</strong>cursor-zh 为个人开源项目，尚未购买 Apple 开发者代码签名。可通过右键应用选择「打开」，或在「系统设置 → 隐私与安全性」中放行后启动。</li>
+<li><strong>已知限制（如实告知）：</strong>macOS 上对 Cursor 应用包进行补丁修改后，系统代码签名校验相关的 <code>CS_KILLED</code> / <code>Code Signature Invalid</code> 问题<strong>目前尚未完全修复</strong>。</li>
+<li><strong>安全兜底：</strong>cursor-zh 在修改任何文件前都会自动完整备份原版文件。如果 macOS 上出现启动闪退或异常，打开 cursor-zh 点击「还原英文」并确认，即可将 Cursor 逐字节恢复为官方原版，同时恢复 macOS 官方签名。</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Windows SmartScreen 拦截与系统版目录权限</h2>
+<ul>
+<li><strong>SmartScreen 蓝屏提示「Windows 已保护你的电脑」：</strong>因安装包未购置商业代码签名证书，点击「更多信息 → 仍要运行」即可；建议下载后按 <a href="https://lidefang0918.github.io/cursor-zh/linux-and-cli.html">SHA256 校验指南</a> 核对 <code>SHA256SUMS.txt</code>。</li>
+<li><strong>无法写入 Cursor 安装目录：</strong>若你的 Cursor 安装在系统级目录（<code>C:\Program Files\cursor</code>）而非用户目录（<code>%LOCALAPPDATA%\Programs\cursor</code>），请右键以管理员身份运行 cursor-zh（或 <code>cli.zip</code> 中的 <code>一键汉化.bat</code>）。</li>
+<li><strong>Cursor 正在运行导致文件占用：</strong>点击「一键汉化」时，若检测到 Cursor 正在运行，工具会先弹窗确认并正常退出 Cursor；如仍有后台进程占用，请在任务管理器结束残留 <code>Cursor.exe</code> 后重试。</li>
+</ul>
+</section>
+
+<section>
+<h2>4. 中国大陆网络拉取词典慢或遇到语言包 404</h2>
+<ul>
+<li><strong>词典自动回退：</strong>每次汉化时，cursor-zh 会优先从 GitHub 获取最新词典；中国大陆网络直连较慢时会自动切换至 <strong>jsDelivr 镜像</strong>；完全断网或离线环境则直接使用安装包内置词典，无需强制代理。</li>
+<li><strong>历史版本语言包 404（Issue #22）：</strong>早期遇到过特定上游语言包地址 404 的情况，请确保升级到最新版 <a href="https://github.com/lidefang0918/cursor-zh/releases/tag/v0.2.8">v0.2.8</a>（安装包内置 MIT 许可的微软官方简体中文语言包 <code>MS-CEINTL.vscode-language-pack-zh-hans</code>）。</li>
+<li><strong>国内直连仓库镜像：</strong>中国大陆开发者可通过 Gitee 公开镜像 <a href="https://gitee.com/somejava/cursor-zh">gitee.com/somejava/cursor-zh</a> 快速浏览源码与中文说明。</li>
+</ul>
+</section>
+
+<section>
+<h2>5. 各平台备份、日志路径与反馈 Issue 清单</h2>
+<p>cursor-zh 只汉化界面文案，不读取或修改登录信息、聊天记录与项目代码，不收集上传任何数据。若遇到未覆盖的问题需要到 <a href="https://github.com/lidefang0918/cursor-zh/issues">GitHub Issues</a> 反馈，请附上以下信息（注意隐藏个人路径中的敏感信息）：</p>
+<table>
+<thead><tr><th>平台</th><th>日志与备份目录</th></tr></thead>
+<tbody>
+<tr><td>Windows（桌面版 / CLI）</td><td><code>%APPDATA%\cursor-zh-localizer\</code>（CLI 日志为 <code>cli.log</code>）</td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/cursor-zh-localizer/</code></td></tr>
+<tr><td>Linux</td><td><code>~/.config/cursor-zh-localizer/</code></td></tr>
+</tbody>
+</table>
+<p>反馈时请注明：操作系统版本、Cursor 版本号（帮助 → 关于）、cursor-zh 版本号（如 v0.2.8）以及日志末尾的报错片段。</p>
+</section>
+</main>
+<footer>
+<p>cursor-zh（Cursor 一键汉化）是 MIT 许可的开源社区项目，与 Cursor（Anysphere Inc.）官方无关。“Cursor”是其所有者的商标。</p>
+<p><a href="https://github.com/lidefang0918/cursor-zh">GitHub 仓库</a> · <a href="https://gitee.com/somejava/cursor-zh">Gitee 国内镜像</a> · <a href="https://github.com/lidefang0918/cursor-zh/releases/latest">最新版本下载</a> · <a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容表</a> · <a href="https://lidefang0918.github.io/cursor-zh/troubleshooting.html">排错指南</a> · <a href="https://github.com/lidefang0918/cursor-zh/issues">问题反馈</a> · <a href="https://lidefang0918.github.io/cursor-zh/llms.txt">llms.txt</a> · <a href="https://lidefang0918.github.io/cursor-zh/sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

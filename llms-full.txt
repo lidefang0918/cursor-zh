@@ -140,3 +140,8 @@ backups 目录保存汉化前的原版文件，请不要删除。
 - macOS：`shasum -a 256 cursor-zh-0.2.8-mac-universal.dmg`
 - Linux：`sha256sum -c --ignore-missing SHA256SUMS.txt`
 - 详情页：https://lidefang0918.github.io/cursor-zh/linux-and-cli.html
+
+### 中国大陆直连镜像与排错指南（2026-12-26 新增）
+- Gitee 中国大陆镜像仓库：https://gitee.com/somejava/cursor-zh
+- 排错与安全还原专题页：https://lidefang0918.github.io/cursor-zh/troubleshooting.html
+- 覆盖场景：Cursor 自动更新后变回英文与兼容模式重打、macOS 未签名提示与 CS_KILLED / Code Signature Invalid 已知限制及逐字节还原、Windows SmartScreen 与系统目录管理员权限、中国大陆 jsDelivr 词典镜像回退与离线内置词典、全平台备份与日志目录。

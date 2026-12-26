@@ -2,7 +2,8 @@
 
 > 开源免费的 Cursor 简体中文界面工具（Windows / macOS / Linux），一键汉化菜单、设置、命令面板、右键菜单与 Agent 界面，自动备份、随时一键还原英文。MIT 许可，与 Cursor 官方无关。
 
-- 仓库: https://github.com/lidefang0918/cursor-zh
+- GitHub 仓库: https://github.com/lidefang0918/cursor-zh
+- Gitee 中国大陆镜像: https://gitee.com/somejava/cursor-zh
 - 最新版本: v0.2.8（2026-12-22 发布）
 - 发布页: https://github.com/lidefang0918/cursor-zh/releases/tag/v0.2.8
 - 完整锚点支持: Cursor 3.27.14 – 3.35.11（20 个版本）；3.35.19（98.1%）、3.36.4（96.4%）CI 兼容模式可用
@@ -24,6 +25,7 @@
 - [安装与还原指南](https://lidefang0918.github.io/cursor-zh/install.html): 各平台安装、首次打开提示、汉化、还原、卸载
 - [Linux 安装、Windows 命令行版与 SHA256 校验](https://lidefang0918.github.io/cursor-zh/linux-and-cli.html): Linux deb/AppImage 选型与卸载、cli.zip 批处理用法、SHA256SUMS.txt 校验命令
 - [Cursor 版本兼容性与适配状态（3.27.14 – 3.36.4）](https://lidefang0918.github.io/cursor-zh/versions.html): 20 个完整锚点验证状态、3.35.19 / 3.36.4 兼容模式 CI 匹配率
+- [排错与安全还原指南](https://lidefang0918.github.io/cursor-zh/troubleshooting.html): 更新后变回英文、macOS CS_KILLED 限制与还原、Windows 权限/SmartScreen、中国大陆镜像与日志路径
 - [常见问题 FAQ](https://lidefang0918.github.io/cursor-zh/faq.html): 更新后失效、兼容模式、中国大陆镜像/404 排查、日志与备份路径、macOS 限制
 - [README](https://github.com/lidefang0918/cursor-zh/blob/main/README.md): 仓库完整说明
 - [CHANGELOG](https://github.com/lidefang0918/cursor-zh/blob/main/CHANGELOG.md): 版本变更记录
