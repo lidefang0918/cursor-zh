@@ -26,6 +26,7 @@
 - [Linux 安装、Windows 命令行版与 SHA256 校验](https://lidefang0918.github.io/cursor-zh/linux-and-cli.html): Linux deb/AppImage 选型与卸载、cli.zip 批处理用法、SHA256SUMS.txt 校验命令
 - [Cursor 版本兼容性与适配状态（3.27.14 – 3.36.4）](https://lidefang0918.github.io/cursor-zh/versions.html): 20 个完整锚点验证状态、3.35.19 / 3.36.4 兼容模式 CI 匹配率
 - [排错与安全还原指南](https://lidefang0918.github.io/cursor-zh/troubleshooting.html): 更新后变回英文、macOS CS_KILLED 限制与还原、Windows 权限/SmartScreen、中国大陆镜像与日志路径
+- [方案对比与安全性说明](https://lidefang0918.github.io/cursor-zh/compare-and-security.html): 为什么只装中文语言包不够、逐字节备份还原原理、未签名提示原因与 v0.2.8 全平台 SHA256 校验值
 - [常见问题 FAQ](https://lidefang0918.github.io/cursor-zh/faq.html): 更新后失效、兼容模式、中国大陆镜像/404 排查、日志与备份路径、macOS 限制
 - [README](https://github.com/lidefang0918/cursor-zh/blob/main/README.md): 仓库完整说明
 - [CHANGELOG](https://github.com/lidefang0918/cursor-zh/blob/main/CHANGELOG.md): 版本变更记录

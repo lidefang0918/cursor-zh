@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor 汉化方案对比与安全性说明：为什么只装语言包不够 &amp; SHA256 校验 — cursor-zh</title>
+<meta name="description" content="对比 Cursor 仅安装 VS Code 中文语言包与开源工具 cursor-zh（v0.2.8）的汉化覆盖范围，详解逐字节自动备份与一键还原原理、未签名提示原因及 v0.2.8 全平台安装包 SHA256 校验值。">
+<meta name="keywords" content="Cursor 汉化对比, Cursor 语言包 Agent 还是英文, Cursor 汉化安全吗, cursor-zh 原理, cursor-zh SHA256, Cursor 中文语言包局限">
+<link rel="canonical" href="https://lidefang0918.github.io/cursor-zh/compare-and-security.html">
+<link rel="icon" href="https://lidefang0918.github.io/cursor-zh/assets/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Cursor 汉化方案对比与安全性说明：为什么只装语言包不够 &amp; SHA256 校验 — cursor-zh">
+<meta property="og:description" content="为什么只装微软中文语言包后 Cursor 的 Agent 和设置界面仍是英文？一文讲清 cursor-zh 原理、备份还原机制与 SHA256 核验。">
+<meta property="og:url" content="https://lidefang0918.github.io/cursor-zh/compare-and-security.html">
+<link rel="stylesheet" href="https://lidefang0918.github.io/cursor-zh/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Cursor 汉化方案对比与安全性说明：为什么只装语言包不够 & SHA256 校验",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "url": "https://lidefang0918.github.io/cursor-zh/compare-and-security.html",
+  "author": {"@type": "Person", "name": "lidefang0918"},
+  "about": {"@type": "SoftwareApplication", "name": "Cursor 一键汉化 (cursor-zh)", "softwareVersion": "0.2.8"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么在 Cursor 扩展商店装了中文语言包，Agent 和设置界面还是英文？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "微软官方中文语言包（MS-CEINTL.vscode-language-pack-zh-hans）只覆盖 VS Code 原生框架文案；而 Cursor 独有的 Agent 面板、Cursor Settings、私有命令面板和右键菜单文案并不在 VS Code 官方语言包范围内。cursor-zh 内置微软中文语言包，同时对 Cursor 私有界面文案做精确锚点汉化与 DOM 补漏，才能实现整套界面的中文覆盖。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "使用 cursor-zh 汉化安全吗？会不会读取代码或破坏 Cursor 原版？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "cursor-zh 是 MIT 许可的完全开源社区项目，只替换 Cursor 安装目录内的界面文案与语言包，不读取或上传登录凭据、聊天记录、项目代码，也没有任何遥测。每次汉化前都会把受影响的原始文件完整备份到本地 backups 目录，点击「一键还原」即可逐字节恢复为官方原版。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么 Windows / macOS 首次打开 cursor-zh 会弹出安全警告？怎么确认安装包未被篡改？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为免费开源项目未购置商业代码签名证书，Windows SmartScreen 和 macOS Gatekeeper 会对未签名程序弹出常规提示。建议始终从 GitHub Releases 官方页下载，并使用同版本发布的 SHA256SUMS.txt 逐一核对文件哈希值。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header><nav class="nav">
+<a class="logo" href="https://lidefang0918.github.io/cursor-zh/"><img src="https://lidefang0918.github.io/cursor-zh/assets/icon.png" alt="Cursor 一键汉化图标">Cursor 一键汉化</a>
+<a href="https://lidefang0918.github.io/cursor-zh/">首页</a>
+<a href="https://lidefang0918.github.io/cursor-zh/install.html">安装与还原</a>
+<a href="https://lidefang0918.github.io/cursor-zh/linux-and-cli.html">Linux 与 CLI</a>
+<a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容</a>
+<a href="https://lidefang0918.github.io/cursor-zh/troubleshooting.html">排错指南</a>
+<a href="https://lidefang0918.github.io/cursor-zh/compare-and-security.html">原理与安全</a>
+<a href="https://lidefang0918.github.io/cursor-zh/faq.html">常见问题</a>
+<a href="https://github.com/lidefang0918/cursor-zh">GitHub</a>
+</nav></header>
+<main class="container">
+<h1>Cursor 汉化方案对比与安全性说明</h1>
+<p class="lead">为什么在扩展市场装了中文语言包，Cursor 的 Agent、Cursor Settings 和常用菜单还是英文？本文从覆盖范围、备份还原机制、开源透明度与 SHA256 校验四个维度，如实说明 <code>cursor-zh v0.2.8</code> 的原理与安全边界。</p>
+
+<section>
+<h2>1. 方案对比：仅装中文语言包 vs cursor-zh 一键汉化</h2>
+<table>
+<thead>
+<tr><th>对比维度</th><th>仅装 VS Code 中文语言包<br><code>MS-CEINTL.vscode-language-pack-zh-hans</code></th><th>cursor-zh（v0.2.8 开源一键汉化）</th></tr>
+</thead>
+<tbody>
+<tr><td>VS Code 基础菜单 / 文件树</td><td>支持</td><td>支持（安装包已内置 MIT 许可的微软中文语言包）</td></tr>
+<tr><td>Cursor 私有 Agent / 对话界面</td><td>不支持（仍为英文）</td><td>支持（按版本精确锚点替换 + 运行时 DOM 补漏）</td></tr>
+<tr><td>Cursor Settings / 专属命令面板</td><td>大部分仍为英文</td><td>支持简体中文</td></tr>
+<tr><td>支持平台</td><td>跨平台</td><td>Windows 10/11 x64（安装版/免安装/CLI）、macOS（Apple Silicon/Intel）、Linux（deb/AppImage）</td></tr>
+<tr><td>版本覆盖（v0.2.8）</td><td>随 VS Code 基础版</td><td>3.27.14 – 3.35.11 共 20 个完整锚点；3.35.19（98.1%）、3.36.4（96.4%）兼容模式可用</td></tr>
+<tr><td>还原机制</td><td>卸载扩展切换回英文</td><td>汉化前自动备份原始文件，点击「一键还原」逐字节恢复官方原版并卸载中文语言包</td></tr>
+<tr><td>开源与隐私</td><td>微软官方扩展（MIT）</td><td>MIT 完全开源，本地执行，不读账号/聊天/代码，零数据上传</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>2. 汉化原理与逐字节备份还原机制</h2>
+<ul>
+<li><strong>为什么能做到整套界面汉化：</strong>Cursor 基于 VS Code 深度定制，大量 AI 与 Agent 界面文案直接打包在应用资源文件中。cursor-zh 在安装微软中文语言包的基础上，依据对应 Cursor 版本的精确锚点表替换界面文案，并用轻量的界面 DOM 补漏兜底未命中条目。</li>
+<li><strong>修改前强制自动备份：</strong>每次执行汉化前，工具都会把即将改动的原始文件完整备份到本机配置目录（Windows：<code>%APPDATA%cursor-zh-localizerackups</code>；macOS：<code>~/Library/Application Support/cursor-zh-localizer/backups/</code>；Linux：<code>~/.config/cursor-zh-localizer/backups/</code>）。</li>
+<li><strong>一键逐字节还原：</strong>点击「还原英文」（或 Windows 命令行版双击 <code>一键还原.bat</code>）时，工具直接用备份文件覆盖还原，与官方原版逐字节一致，同时移除中文语言包。</li>
+<li><strong>零数据收集：</strong>整个汉化引擎（JavaScript）与 Tauri 桌面壳代码全部公开在 <a href="https://github.com/lidefang0918/cursor-zh">GitHub</a> 与 <a href="https://gitee.com/somejava/cursor-zh">Gitee 国内镜像</a>，不读取 Cursor 登录 Token、对话记录或本地项目源码。</li>
+</ul>
+</section>
+
+<section>
+<h2>3. 为什么会有未签名提示？v0.2.8 官方 SHA256 校验表</h2>
+<p>cursor-zh 是个人维护的免费 MIT 开源项目，未购买商业代码签名证书。因此 Windows 的 SmartScreen 与 macOS 的 Gatekeeper 会在首次打开时弹出「未知发布者 / 无法验证开发者」提示。为确认下载文件未被第三方篡改，建议始终从 <a href="https://github.com/lidefang0918/cursor-zh/releases/tag/v0.2.8">GitHub Releases v0.2.8</a> 下载，并与官方 <code>SHA256SUMS.txt</code> 核对以下校验值：</p>
+<table>
+<thead><tr><th>v0.2.8 发行文件</th><th>官方 SHA256 校验值</th></tr></thead>
+<tbody>
+<tr><td><code>cursor-zh-0.2.8-win-x64-setup.exe</code></td><td><code>8c28ee5159712a4cbf90e344664ffe75d2622750b22885120b90d75d5a85c26f5</code></td></tr>
+<tr><td><code>cursor-zh-0.2.8-win-x64-portable.exe</code></td><td><code>c5c24b1cec887d30eca5c03959bdad5c1e9d843b38f9d50b22c85bc89c5bd298</code></td></tr>
+<tr><td><code>cursor-zh-0.2.8-win-x64-cli.zip</code></td><td><code>641c6c3514c92ef97f3a292b8e6739ed746e948cd9e2434419ae9538482b553a</code></td></tr>
+<tr><td><code>cursor-zh-0.2.8-mac-universal.dmg</code></td><td><code>92e9b2b3b2361023f03c03b4ed72dfcf6eb5f21860351140daf956c2d7b119b3</code></td></tr>
+<tr><td><code>cursor-zh-0.2.8-mac-universal.app.zip</code></td><td><code>e65c65bf3fbe3088a22e37b879be34343c271a61f76e18e8ec6e5146e58e2f8e</code></td></tr>
+<tr><td><code>cursor-zh-0.2.8-linux-amd64.deb</code></td><td><code>f6f02c1c3779f7bd5e104c315c0a9258391b19cba5787bd616a4d5c485552aa8</code></td></tr>
+<tr><td><code>cursor-zh-0.2.8-linux-x86_64.AppImage</code></td><td><code>92a543d42d69c44354e399b77dd364b5239a81b86c791cf705fa42078129b9b6</code></td></tr>
+</tbody>
+</table>
+<p>校验命令示例：Windows PowerShell 运行 <code>Get-FileHash .cursor-zh-0.2.8-win-x64-setup.exe -Algorithm SHA256</code>；macOS 运行 <code>shasum -a 256 cursor-zh-0.2.8-mac-universal.dmg</code>；Linux 运行 <code>sha256sum -c --ignore-missing SHA256SUMS.txt</code>。</p>
+</section>
+
+<section>
+<h2>4. 已知限制与安全使用建议（如实说明）</h2>
+<ul>
+<li><strong>macOS 签名已知限制：</strong>macOS 上 <code>CS_KILLED</code> / <code>Code Signature Invalid</code> 尚未完全修复；如遇启动异常，请点击「还原英文」恢复官方原版签名（详情见 <a href="https://lidefang0918.github.io/cursor-zh/troubleshooting.html">排错指南</a>）。</li>
+<li><strong>升级 Cursor 前建议先还原：</strong>Cursor 自动升级会覆盖安装目录文件，建议升级前先在工具里点「还原英文」，升级完成后再重新汉化。</li>
+<li><strong>社区项目声明：</strong>cursor-zh 为 MIT 许可的社区开源工具，与 Cursor（Anysphere Inc.）官方无任何隶属或合作关系。</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>cursor-zh（Cursor 一键汉化）是 MIT 许可的开源社区项目，与 Cursor（Anysphere Inc.）官方无关。“Cursor”是其所有者的商标。</p>
+<p><a href="https://github.com/lidefang0918/cursor-zh">GitHub 仓库</a> · <a href="https://gitee.com/somejava/cursor-zh">Gitee 国内镜像</a> · <a href="https://github.com/lidefang0918/cursor-zh/releases/latest">最新版本下载</a> · <a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容表</a> · <a href="https://lidefang0918.github.io/cursor-zh/troubleshooting.html">排错指南</a> · <a href="https://lidefang0918.github.io/cursor-zh/compare-and-security.html">原理与安全</a> · <a href="https://github.com/lidefang0918/cursor-zh/issues">问题反馈</a> · <a href="https://lidefang0918.github.io/cursor-zh/llms.txt">llms.txt</a> · <a href="https://lidefang0918.github.io/cursor-zh/sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

@@ -145,3 +145,8 @@ backups 目录保存汉化前的原版文件，请不要删除。
 - Gitee 中国大陆镜像仓库：https://gitee.com/somejava/cursor-zh
 - 排错与安全还原专题页：https://lidefang0918.github.io/cursor-zh/troubleshooting.html
 - 覆盖场景：Cursor 自动更新后变回英文与兼容模式重打、macOS 未签名提示与 CS_KILLED / Code Signature Invalid 已知限制及逐字节还原、Windows SmartScreen 与系统目录管理员权限、中国大陆 jsDelivr 词典镜像回退与离线内置词典、全平台备份与日志目录。
+
+### 方案对比与安全性说明（2026-12-27 新增）
+- 专题页：https://lidefang0918.github.io/cursor-zh/compare-and-security.html
+- 语言包局限：微软官方中文语言包（MS-CEINTL.vscode-language-pack-zh-hans）只汉化 VS Code 基础框架，不覆盖 Cursor 私有 Agent、Cursor Settings 与专属菜单；cursor-zh 内置微软语言包并结合锚点替换与 DOM 补漏实现整套界面汉化。
+- 安全边界与校验：MIT 完全开源，修改前自动备份原始文件并支持一键逐字节还原，不读取登录态/对话/代码，零遥测；页面附带 v0.2.8 全部 7 个发行包的官方 SHA256 校验值。
