@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>macOS / Windows 首次放行、备份日志目录与彻底卸载指南 — cursor-zh</title>
+<meta name="description" content="详解开源项目 cursor-zh（v0.2.8）在 macOS Apple Silicon/Intel 与 Windows 10/11 上的首次打开未签名放行、macOS 本地自签证书与 CS_KILLED 现状、全平台备份与日志目录位置，以及安全还原英文与彻底卸载步骤。">
+<meta name="keywords" content="Cursor macOS 汉化, Mac Cursor 汉化, Cursor 汉化未签名提示, Cursor 汉化 CS_KILLED, cursor-zh 备份日志目录, Cursor 汉化怎么卸载, Cursor 还原英文">
+<link rel="canonical" href="https://lidefang0918.github.io/cursor-zh/macos-and-backup.html">
+<link rel="icon" href="https://lidefang0918.github.io/cursor-zh/assets/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="macOS / Windows 首次放行、备份日志目录与彻底卸载指南 — cursor-zh">
+<meta property="og:description" content="Mac 与 Windows 安装 cursor-zh 遇到安全拦截怎么放行？备份和日志存在哪？如何先还原英文再卸载或更新 Cursor？一文讲清。">
+<meta property="og:url" content="https://lidefang0918.github.io/cursor-zh/macos-and-backup.html">
+<link rel="stylesheet" href="https://lidefang0918.github.io/cursor-zh/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "macOS / Windows 首次放行、备份日志目录与彻底卸载指南",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "url": "https://lidefang0918.github.io/cursor-zh/macos-and-backup.html",
+  "author": {"@type": "Person", "name": "lidefang0918"},
+  "about": {"@type": "SoftwareApplication", "name": "Cursor 一键汉化 (cursor-zh)", "softwareVersion": "0.2.8"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "macOS 首次打开 cursor-zh 提示“无法验证开发者”或“已损坏”怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "cursor-zh 是免费开源项目，未购买 Apple 商业开发者签名证书。macOS 首次打开可右键点击应用选择「打开」；macOS 15 及以上可在「系统设置 → 隐私与安全性」底部点击「仍要打开」；或在终端执行 xattr -dr com.apple.quarantine 去除隔离属性后再打开。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "macOS 上使用 cursor-zh 汉化 Cursor 时，为什么会请求钥匙串信任？CS_KILLED 问题解决了吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "macOS 汉化后会使用本地自签证书 cursor-zh-local 对修改后的 Cursor 重新签名，首次需要用户授权加入系统钥匙串信任；若拒绝授权则会安全中止，不会静默回退到 ad-hoc 签名。目前 macOS 上的 CS_KILLED / Code Signature Invalid 已知问题尚未完全修复，如遇异常可直接点击「还原英文」，工具会逐字节恢复原始文件与官方签名。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "cursor-zh 的备份文件和运行日志存放在电脑的哪个目录？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三端固定路径分别为：Windows 位于 %APPDATA%\cursor-zh-localizer，macOS 位于 ~/Library/Application Support/cursor-zh-localizer，Linux 位于 ~/.config/cursor-zh-localizer。向 GitHub Issues 反馈问题时可附上该目录中的日志。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "不想用了怎么彻底卸载 cursor-zh？更新 Cursor 前需要注意什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "无论是准备更新 Cursor 还是彻底卸载 cursor-zh，都建议先在工具里点击「还原英文」并确认，将 Cursor 恢复为官方原版文件，然后再执行 Cursor 更新或卸载 cursor-zh 本体。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header><nav class="nav">
+<a class="logo" href="https://lidefang0918.github.io/cursor-zh/"><img src="https://lidefang0918.github.io/cursor-zh/assets/icon.png" alt="Cursor 一键汉化图标">Cursor 一键汉化</a>
+<a href="https://lidefang0918.github.io/cursor-zh/">首页</a>
+<a href="https://lidefang0918.github.io/cursor-zh/install.html">安装与还原</a>
+<a href="https://lidefang0918.github.io/cursor-zh/linux-and-cli.html">Linux 与 CLI</a>
+<a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容</a>
+<a href="https://lidefang0918.github.io/cursor-zh/troubleshooting.html">排错指南</a>
+<a href="https://lidefang0918.github.io/cursor-zh/compare-and-security.html">原理与安全</a>
+<a href="https://lidefang0918.github.io/cursor-zh/macos-and-backup.html">Mac 与备份</a>
+<a href="https://lidefang0918.github.io/cursor-zh/faq.html">常见问题</a>
+<a href="https://github.com/lidefang0918/cursor-zh">GitHub</a>
+</nav></header>
+<main class="container">
+<h1>macOS / Windows 首次放行、备份日志目录与彻底卸载指南</h1>
+<p class="lead">本文聚焦中国大陆用户在 macOS（Apple Silicon / Intel）与 Windows 10/11 上使用 <code>cursor-zh v0.2.8</code> 时最高频的实操问题：未签名安全提示放行、macOS 重签名与 <code>CS_KILLED</code> 现状、全平台备份与日志位置、以及更新前还原和彻底卸载流程。</p>
+
+<section>
+<h2>1. macOS（Apple Silicon &amp; Intel 通用）安装与首次打开放行</h2>
+<p><code>cursor-zh v0.2.8</code> 提供两个通用架构（Apple 芯片 + Intel）安装包：</p>
+<ul>
+<li><strong>推荐安装镜像</strong>：<code>cursor-zh-0.2.8-mac-universal.dmg</code>（约 7.3 MiB），打开后拖入「应用程序」文件夹。</li>
+<li><strong>免镜像压缩包</strong>：<code>cursor-zh-0.2.8-mac-universal.app.zip</code>（约 7.1 MiB），解压即得 <code>.app</code>。</li>
+</ul>
+<p>由于项目为 MIT 开源社区工具、未购买商业代码签名证书，首次打开时 macOS Gatekeeper 会拦截提示。请按系统版本任选一种方式放行：</p>
+<ol>
+<li><strong>右键打开</strong>：在「应用程序」中找到「Cursor 一键汉化」，按住 Control 或右键点击 → 选择「打开」→ 在弹窗中确认「打开」。</li>
+<li><strong>macOS 15（Sequoia）及以上</strong>：首次双击被拦截后，打开「系统设置 → 隐私与安全性」，滚动到「安全性」底部点击「仍要打开」。</li>
+<li><strong>终端去除隔离属性</strong>（适合提示“已损坏，无法打开”时）：
+<pre><code>xattr -dr com.apple.quarantine "/Applications/Cursor 一键汉化.app"</code></pre>
+</li>
+</ol>
+<p>下载前建议配合 <a href="https://lidefang0918.github.io/cursor-zh/compare-and-security.html">SHA256 校验值表</a> 核对 <code>SHA256SUMS.txt</code>，确保安装包未被篡改。</p>
+</section>
+
+<section>
+<h2>2. macOS 重签名机制与 <code>CS_KILLED</code> 已知限制（如实说明）</h2>
+<div class="callout">
+<strong>重要提醒：</strong>macOS 上的 <code>CS_KILLED / Code Signature Invalid</code> 问题目前<strong>尚未完全修复</strong>。如果你在 macOS 上依赖绝对稳定的生产环境，请务必知悉以下机制后再决定是否尝试。
+</div>
+<ul>
+<li><strong>本地自签证书机制</strong>：修改 Cursor 安装包内的界面文件会破坏官方代码签名。<code>cursor-zh</code> 会在本机使用本地自签证书 <code>cursor-zh-local</code> 重新签名，首次汉化时会弹窗请求将证书加入系统钥匙串信任。</li>
+<li><strong>拒绝授权的行为</strong>：如果你在系统弹窗中拒绝信任 <code>cursor-zh-local</code>，工具会安全中止，<strong>不会</strong>在已有证书场景下静默回退到 ad-hoc 签名（仅在本地不存在该证书时才直接走 ad-hoc）。</li>
+<li><strong>遇到闪退或签名异常怎么恢复</strong>：随时打开「Cursor 一键汉化」点击<strong>「还原英文」</strong>，工具会用汉化前自动保存的备份文件将 Cursor <strong>逐字节恢复</strong>，同时连带恢复 Cursor 的官方原始签名。</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Windows 10 / 11 SmartScreen 放行与三个版本怎么选</h2>
+<p>Windows 首次运行未签名安装包时，Microsoft Defender SmartScreen 会弹出蓝底提示「Windows 已保护你的电脑」。确认安装包来自 <a href="https://github.com/lidefang0918/cursor-zh/releases/tag/v0.2.8">GitHub Releases 官方发布页</a> 且通过 SHA256 校验后，点击<strong>「更多信息」→「仍要运行」</strong>即可。</p>
+<table>
+<thead>
+<tr><th>安装包</th><th>体积</th><th>适用场景</th></tr>
+</thead>
+<tbody>
+<tr><td><code>win-x64-setup.exe</code>（推荐）</td><td>约 4.9 MiB</td><td>标准安装版，带开始菜单入口与桌面快捷方式，适合大多数用户。</td></tr>
+<tr><td><code>win-x64-portable.exe</code></td><td>约 5.5 MiB</td><td>单文件绿色免安装版，双击即用，适合 U 盘或临时电脑。</td></tr>
+<tr><td><code>win-x64-cli.zip</code></td><td>约 1.8 MiB</td><td>命令行精简版，复用了 Cursor 自带 Electron，无需额外装 Node.js，解压后双击 <code>一键汉化.bat</code> / <code>一键还原.bat</code>。</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>4. 三端备份文件与运行日志目录速查</h2>
+<p>每次执行「一键汉化」前，<code>cursor-zh</code> 都会自动把受影响的原始文件备份到本地数据目录，并记录详细执行日志。排查问题或提交反馈时，可直接在以下路径查看：</p>
+<table>
+<thead>
+<tr><th>操作系统</th><th>备份与日志目录</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>Windows 10/11</td><td><code>%APPDATA%\cursor-zh-localizer</code></td><td>文件资源管理器地址栏直接粘贴回车即可进入；CLI 版日志为 <code>cli.log</code>。</td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/cursor-zh-localizer</code></td><td>访达按 <code>⌘ + Shift + G</code> 粘贴路径进入。</td></tr>
+<tr><td>Linux x86_64</td><td><code>~/.config/cursor-zh-localizer</code></td><td>适用于 deb、rpm、AppImage 安装的 Cursor。</td></tr>
+</tbody>
+</table>
+<p><strong>注意</strong>：在 Cursor 仍处于汉化状态时，请勿手动删除上述目录中的备份文件，否则后续将无法通过工具一键逐字节还原英文。</p>
+</section>
+
+<section>
+<h2>5. 更新 Cursor 前与彻底卸载的正确顺序</h2>
+<ol>
+<li><strong>更新 Cursor 前</strong>：强烈建议先打开「Cursor 一键汉化」点击<strong>「还原英文」</strong> → 等 Cursor 完成官方更新 → 再重新打开工具点「一键汉化」。如果忘记提前还原、更新后发现界面变回英文或工具提示「Cursor 已更新，汉化已失效」，直接点击「重新汉化」即可（未专门适配的新版本会自动走兼容模式）。</li>
+<li><strong>彻底卸载 cursor-zh</strong>：
+  <ul>
+    <li>第一步：打开工具，点击<strong>「还原英文」</strong>并确认完成（确保 Cursor 恢复原版文件与官方签名）。</li>
+    <li>第二步：按常规方式卸载工具本体（Windows 在「应用和功能」卸载 <code>setup.exe</code> 或直接删除 <code>portable.exe</code> / 解压目录；macOS 将应用拖入废纸篓；Linux 执行 <code>sudo apt remove cursor-zh</code> 或删除 <code>.AppImage</code>）。</li>
+    <li>第三步（可选）：确认 Cursor 已恢复英文且运行正常后，如需清理残留配置，再删除第 4 节对应的 <code>cursor-zh-localizer</code> 目录。</li>
+  </ul>
+</li>
+</ol>
+</section>
+
+<section>
+<h2>6. 提交高质量 GitHub Issue 反馈清单</h2>
+<p>如果你在特定版本或系统上遇到汉化覆盖不全、路径识别失败或报错，欢迎前往 <a href="https://github.com/lidefang0918/cursor-zh/issues">GitHub Issues</a> 反馈（国内网络访问不便时可先通过 <a href="https://gitee.com/somejava/cursor-zh">Gitee 国内镜像</a> 查阅文档）。建议附上以下信息以便快速定位：</p>
+<ul>
+<li>操作系统及架构（如 Windows 11 x64 / macOS 15 Apple Silicon / Ubuntu 24.04 x86_64）</li>
+<li>Cursor 具体版本号（例如 <code>3.35.11</code>、<code>3.36.4</code>）及安装方式（系统版 / 用户版 / deb / AppImage）</li>
+<li><code>cursor-zh</code> 版本号（当前最新 <code>v0.2.8</code>）与使用的包类型（GUI / CLI）</li>
+<li>第 4 节对应目录中的最近一次运行日志片段（注意脱敏本机用户名路径）</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>cursor-zh（Cursor 一键汉化）是 MIT 许可的开源社区项目，与 Cursor（Anysphere Inc.）官方无关。“Cursor”是其所有者的商标。</p>
+<p><a href="https://github.com/lidefang0918/cursor-zh">GitHub 仓库</a> · <a href="https://gitee.com/somejava/cursor-zh">Gitee 国内镜像</a> · <a href="https://github.com/lidefang0918/cursor-zh/releases/latest">最新版本下载</a> · <a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容表</a> · <a href="https://lidefang0918.github.io/cursor-zh/troubleshooting.html">排错指南</a> · <a href="https://lidefang0918.github.io/cursor-zh/compare-and-security.html">原理与安全</a> · <a href="https://lidefang0918.github.io/cursor-zh/macos-and-backup.html">Mac 与备份</a> · <a href="https://github.com/lidefang0918/cursor-zh/issues">问题反馈</a> · <a href="https://lidefang0918.github.io/cursor-zh/llms.txt">llms.txt</a> · <a href="https://lidefang0918.github.io/cursor-zh/sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

@@ -150,3 +150,10 @@ backups 目录保存汉化前的原版文件，请不要删除。
 - 专题页：https://lidefang0918.github.io/cursor-zh/compare-and-security.html
 - 语言包局限：微软官方中文语言包（MS-CEINTL.vscode-language-pack-zh-hans）只汉化 VS Code 基础框架，不覆盖 Cursor 私有 Agent、Cursor Settings 与专属菜单；cursor-zh 内置微软语言包并结合锚点替换与 DOM 补漏实现整套界面汉化。
 - 安全边界与校验：MIT 完全开源，修改前自动备份原始文件并支持一键逐字节还原，不读取登录态/对话/代码，零遥测；页面附带 v0.2.8 全部 7 个发行包的官方 SHA256 校验值。
+
+### macOS / Windows 首次放行、备份日志与彻底卸载（2026-12-28 新增）
+- 专题页：https://lidefang0918.github.io/cursor-zh/macos-and-backup.html
+- macOS 首次打开：未签名开源工具需右键打开、macOS 15+ 隐私与安全性「仍要打开」，或执行 `xattr -dr com.apple.quarantine "/Applications/Cursor 一键汉化.app"`。
+- macOS 重签名与已知限制：使用本地自签证书 `cursor-zh-local` 重签名，拒绝钥匙串信任会安全中止不回退 ad-hoc；`CS_KILLED / Code Signature Invalid` 尚未完全修复，异常时可一键逐字节还原并恢复官方签名。
+- 备份与日志目录：Windows `%APPDATA%\cursor-zh-localizer`、macOS `~/Library/Application Support/cursor-zh-localizer`、Linux `~/.config/cursor-zh-localizer`。
+- 更新与卸载顺序：均应先点击「还原英文」恢复原版文件，再更新 Cursor 或卸载 `cursor-zh`。
