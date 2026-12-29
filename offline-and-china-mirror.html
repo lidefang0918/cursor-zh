@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国大陆直连下载、Gitee 镜像与离线汉化指南 — cursor-zh</title>
+<meta name="description" content="GitHub 打不开或公司内网无法联网怎么汉化 Cursor？详解开源项目 cursor-zh（v0.2.8）的 Gitee 国内直连发行版下载、GitHub/jsDelivr/内置词典三级回退机制、离线部署与 SHA256 完整性校验。">
+<meta name="keywords" content="Cursor 国内汉化, Cursor 离线汉化, GitHub 打不开 Cursor 汉化, cursor-zh Gitee 镜像, Cursor 内网汉化, jsDelivr 词典镜像, Cursor 一键汉化">
+<link rel="canonical" href="https://lidefang0918.github.io/cursor-zh/offline-and-china-mirror.html">
+<link rel="icon" href="https://lidefang0918.github.io/cursor-zh/assets/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="中国大陆直连下载、Gitee 镜像与离线汉化指南 — cursor-zh">
+<meta property="og:description" content="不用代理也能下载并汉化 Cursor：Gitee v0.2.8 全平台直连发行版、jsDelivr 词典回退、纯离线内置词典与 SHA256 校验实操。">
+<meta property="og:url" content="https://lidefang0918.github.io/cursor-zh/offline-and-china-mirror.html">
+<link rel="stylesheet" href="https://lidefang0918.github.io/cursor-zh/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "中国大陆直连下载、Gitee 镜像与离线汉化指南",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "url": "https://lidefang0918.github.io/cursor-zh/offline-and-china-mirror.html",
+  "author": {"@type": "Person", "name": "lidefang0918"},
+  "about": {"@type": "SoftwareApplication", "name": "Cursor 一键汉化 (cursor-zh)", "softwareVersion": "0.2.8"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "中国大陆打不开 GitHub，哪里可以直连下载 cursor-zh v0.2.8？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可直接访问 Gitee 国内镜像发行版页面 https://gitee.com/somejava/cursor-zh/releases/tag/v0.2.8 ，页面已完整同步 Windows、macOS、Linux 全部 7 个安装包以及 SHA256SUMS.txt 校验文件，支持中国大陆直连下载。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "公司内网或完全断网的电脑，能用 cursor-zh 离线汉化 Cursor 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。cursor-zh 在汉化时优先从 GitHub 拉取最新词典，国内直连较慢时自动切换至 jsDelivr 镜像；在完全断网或离线内网环境下，会自动使用安装包内置词典（完整锚点覆盖 Cursor 3.27.14 – 3.35.11 共 20 个版本，更新版本走兼容模式），无需强制联网或代理。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "从 Gitee 镜像下载的安装包怎么确认和 GitHub 官方原版完全一致？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "同时下载发行版中的 SHA256SUMS.txt，在 Windows PowerShell 使用 Get-FileHash -Algorithm SHA256、macOS 使用 shasum -a 256、Linux 使用 sha256sum -c 核对哈希值，确认与官方发布页一致后再运行。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header><nav class="nav">
+<a class="logo" href="https://lidefang0918.github.io/cursor-zh/"><img src="https://lidefang0918.github.io/cursor-zh/assets/icon.png" alt="Cursor 一键汉化图标">Cursor 一键汉化</a>
+<a href="https://lidefang0918.github.io/cursor-zh/">首页</a>
+<a href="https://lidefang0918.github.io/cursor-zh/install.html">安装与还原</a>
+<a href="https://lidefang0918.github.io/cursor-zh/linux-and-cli.html">Linux 与 CLI</a>
+<a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容</a>
+<a href="https://lidefang0918.github.io/cursor-zh/troubleshooting.html">排错指南</a>
+<a href="https://lidefang0918.github.io/cursor-zh/compare-and-security.html">原理与安全</a>
+<a href="https://lidefang0918.github.io/cursor-zh/macos-and-backup.html">Mac 与备份</a>
+<a href="https://lidefang0918.github.io/cursor-zh/offline-and-china-mirror.html">国内与离线</a>
+<a href="https://lidefang0918.github.io/cursor-zh/faq.html">常见问题</a>
+<a href="https://github.com/lidefang0918/cursor-zh">GitHub</a>
+</nav></header>
+<main class="container">
+<h1>中国大陆直连下载、Gitee 镜像与离线汉化指南</h1>
+<p>针对中国大陆开发者访问 GitHub Releases 慢、公司内网限制外网或离线开发机无法拉取远程语言包的常见痛点，本文整理 <code>cursor-zh v0.2.8</code> 的国内直连下载通道、词典三级回退机制与纯离线部署实操。</p>
+
+<section>
+<h2>1. 中国大陆直连下载：Gitee 镜像发行版（v0.2.8）</h2>
+<p>除 GitHub 官方发布页外，项目已同步维护中国大陆可直连的 Gitee 镜像仓库与 <code>v0.2.8</code> 正式发行版，包含三端全部 7 个安装包与 <code>SHA256SUMS.txt</code>：</p>
+<ul>
+<li><strong>Gitee 国内直连发行版（推荐国内无代理用户）：</strong><a href="https://gitee.com/somejava/cursor-zh/releases/tag/v0.2.8">https://gitee.com/somejava/cursor-zh/releases/tag/v0.2.8</a></li>
+<li><strong>Gitee 镜像仓库主页：</strong><a href="https://gitee.com/somejava/cursor-zh">https://gitee.com/somejava/cursor-zh</a></li>
+<li><strong>GitHub 官方发布页：</strong><a href="https://github.com/lidefang0918/cursor-zh/releases/tag/v0.2.8">https://github.com/lidefang0918/cursor-zh/releases/tag/v0.2.8</a></li>
+</ul>
+<table>
+<thead><tr><th>适用系统</th><th>推荐安装包（v0.2.8）</th><th>大小</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>Windows 10/11 x64（桌面）</td><td><code>cursor-zh-0.2.8-win-x64-setup.exe</code></td><td>约 4.9 MB</td><td>标准安装版，带图形界面</td></tr>
+<tr><td>Windows 10/11 x64（免安装）</td><td><code>cursor-zh-0.2.8-win-x64-portable.exe</code></td><td>约 5.5 MB</td><td>单文件便携版，适合 U 盘拷贝</td></tr>
+<tr><td>Windows 10/11 x64（内网/脚本）</td><td><code>cursor-zh-0.2.8-win-x64-cli.zip</code></td><td>约 1.8 MB</td><td>命令行精简版，借用 Cursor 自带 Electron，无需额外装 Node.js</td></tr>
+<tr><td>macOS（Apple Silicon / Intel）</td><td><code>cursor-zh-0.2.8-mac-universal.dmg</code> / <code>.app.zip</code></td><td>约 7.2 MB</td><td>通用二进制；首次打开需按系统未签名提示放行</td></tr>
+<tr><td>Linux x86_64（Debian/Ubuntu）</td><td><code>cursor-zh-0.2.8-linux-amd64.deb</code></td><td>约 4.1 MB</td><td>系统包管理器安装</td></tr>
+<tr><td>Linux x86_64（全发行版免安装）</td><td><code>cursor-zh-0.2.8-linux-x86_64.AppImage</code></td><td>约 79.0 MB</td><td>自带 WebKitGTK，<code>chmod +x</code> 后直接运行</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>2. 词典三级回退机制：为什么不用挂代理也能汉化？</h2>
+<p><code>cursor-zh</code> 在设计时考虑了中国大陆与离线网络环境，执行汉化时会按以下顺序自动获取词典：</p>
+<ol>
+<li><strong>优先 GitHub 最新词典：</strong>网络通畅时自动拉取仓库最新更新的词典。</li>
+<li><strong>自动回退 jsDelivr 国内镜像：</strong>若直连 GitHub 超时或失败，自动切换至 <strong>jsDelivr CDN 镜像</strong>，无需手动配置代理。</li>
+<li><strong>纯离线兜底（安装包内置词典）：</strong>在完全断网或公司隔离内网中，直接使用安装包内置的离线词典完成汉化（内置完整锚点覆盖 Cursor <code>3.27.14 – 3.35.11</code> 共 20 个版本，更高版本如 <code>3.35.19</code> / <code>3.36.4</code> 自动走兼容模式）。</li>
+</ol>
+</section>
+
+<section>
+<h2>3. 公司内网 / 纯离线开发机部署步骤</h2>
+<ol>
+<li><strong>在有网环境下载并核验：</strong>从 <a href="https://gitee.com/somejava/cursor-zh/releases/tag/v0.2.8">Gitee v0.2.8 发行版</a> 或 GitHub Releases 下载对应平台包与 <code>SHA256SUMS.txt</code>，先做 SHA256 校验（见第 4 节）。</li>
+<li><strong>拷贝到内网机器：</strong>若内网电脑是 Windows 且限制安装未知桌面程序，优先携带仅 <code>1.84 MB</code> 的命令行精简版 <code>cursor-zh-0.2.8-win-x64-cli.zip</code> 或免安装便携版 <code>portable.exe</code>。</li>
+<li><strong>关闭 Cursor 后执行汉化：</strong>完全退出 Cursor 进程；GUI 版点击「一键汉化」，<code>cli.zip</code> 解压后双击 <code>一键汉化.bat</code>（系统目录 <code>C:Program Filescursor</code> 需右键以管理员身份运行）。</li>
+<li><strong>后续更新或还原：</strong>无论是否联网，工具修改前都会自动在本地目录保存逐字节备份，离线状态下同样可以随时点击「还原英文」或运行 <code>一键还原.bat</code> 恢复原版。</li>
+</ol>
+</section>
+
+<section>
+<h2>4. 镜像下载一致性验证（SHA256 核验命令）</h2>
+<p>无论从 GitHub 还是 Gitee 镜像下载，强烈建议对照官方 <code>SHA256SUMS.txt</code> 核验文件完整性：</p>
+<pre><code># Windows (PowerShell)
+Get-FileHash .cursor-zh-0.2.8-win-x64-cli.zip -Algorithm SHA256
+
+# macOS
+shasum -a 256 cursor-zh-0.2.8-mac-universal.dmg
+
+# Linux
+sha256sum -c --ignore-missing SHA256SUMS.txt</code></pre>
+<p>完整 7 个发行包的官方 SHA256 值也可在 <a href="https://lidefang0918.github.io/cursor-zh/compare-and-security.html">原理与安全页</a> 直接核对。</p>
+</section>
+
+<section>
+<h2>5. 已知限制与使用前提醒</h2>
+<ul>
+<li><strong>社区开源项目：</strong><code>cursor-zh</code> 采用 MIT 协议，与 Cursor（Anysphere Inc.）官方无关。</li>
+<li><strong>未签名提示：</strong>未购买商业代码签名证书，Windows SmartScreen 需点「更多信息 → 仍要运行」，macOS 需右键打开或在「隐私与安全性」点「仍要打开」/ 使用 <code>xattr</code> 放行（详见 <a href="https://lidefang0918.github.io/cursor-zh/macos-and-backup.html">Mac 与备份指南</a>）。</li>
+<li><strong>macOS 已知问题：</strong>macOS 上 <code>CS_KILLED / Code Signature Invalid</code> 尚未完全修复；如遇异常请点「还原英文」逐字节恢复官方签名。</li>
+<li><strong>更新前先还原：</strong>更新 Cursor 前建议先执行「还原英文」，更新完成后再重新汉化。</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>cursor-zh（Cursor 一键汉化）是 MIT 许可的开源社区项目，与 Cursor（Anysphere Inc.）官方无关。“Cursor”是其所有者的商标。</p>
+<p><a href="https://github.com/lidefang0918/cursor-zh">GitHub 仓库</a> · <a href="https://gitee.com/somejava/cursor-zh">Gitee 国内镜像</a> · <a href="https://gitee.com/somejava/cursor-zh/releases/tag/v0.2.8">Gitee 直连下载</a> · <a href="https://github.com/lidefang0918/cursor-zh/releases/latest">GitHub 最新版</a> · <a href="https://lidefang0918.github.io/cursor-zh/versions.html">版本兼容表</a> · <a href="https://lidefang0918.github.io/cursor-zh/troubleshooting.html">排错指南</a> · <a href="https://lidefang0918.github.io/cursor-zh/offline-and-china-mirror.html">国内与离线</a> · <a href="https://github.com/lidefang0918/cursor-zh/issues">问题反馈</a> · <a href="https://lidefang0918.github.io/cursor-zh/llms.txt">llms.txt</a> · <a href="https://lidefang0918.github.io/cursor-zh/sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

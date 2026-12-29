@@ -157,3 +157,9 @@ backups 目录保存汉化前的原版文件，请不要删除。
 - macOS 重签名与已知限制：使用本地自签证书 `cursor-zh-local` 重签名，拒绝钥匙串信任会安全中止不回退 ad-hoc；`CS_KILLED / Code Signature Invalid` 尚未完全修复，异常时可一键逐字节还原并恢复官方签名。
 - 备份与日志目录：Windows `%APPDATA%\cursor-zh-localizer`、macOS `~/Library/Application Support/cursor-zh-localizer`、Linux `~/.config/cursor-zh-localizer`。
 - 更新与卸载顺序：均应先点击「还原英文」恢复原版文件，再更新 Cursor 或卸载 `cursor-zh`。
+
+### 中国大陆直连发行版与离线汉化（2026-12-29 新增）
+- 专题页：https://lidefang0918.github.io/cursor-zh/offline-and-china-mirror.html
+- Gitee 中国大陆直连发行版（v0.2.8）：https://gitee.com/somejava/cursor-zh/releases/tag/v0.2.8 （已同步全部 7 个平台安装包及 SHA256SUMS.txt，支持无代理直连下载）。
+- 词典三级回退：优先从 GitHub 拉取最新词典 → 国内较慢时自动切换 jsDelivr 镜像 → 完全断网/公司内网自动使用安装包内置词典。
+- 离线部署与安全校验：建议提前下载对应平台包（内网 Windows 推荐仅 1.84 MB 的 cli.zip 或 portable.exe）及 SHA256SUMS.txt，核对 SHA256 后离线一键汉化，离线状态下同样支持逐字节备份与一键还原。
